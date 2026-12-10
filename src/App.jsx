@@ -29,7 +29,9 @@ import {
   ShieldCheck,
   Rocket,
   GitBranch,
-  Layout
+  Layout,
+  Play,
+  CheckCircle2
 } from "lucide-react";
 import profileImg from "./assets/profile.jpg";
 import "./styles.css";
@@ -43,6 +45,7 @@ export default function App() {
   const [selectedSkill, setSelectedSkill] = useState("Java");
   const [activeCodeFile, setActiveCodeFile] = useState("Developer.java");
   const [activeProjectFilter, setActiveProjectFilter] = useState("All");
+  const [previewProject, setPreviewProject] = useState(null);
 
   useEffect(() => {
     document.documentElement.setAttribute(
@@ -162,7 +165,6 @@ public class TechStack {
 }`
   };
 
-  // Replaced Percentage Bars with Development Architecture & Workflow Cards
   const workflowPillars = [
     {
       title: "Frontend Engineering",
@@ -195,78 +197,134 @@ public class TechStack {
       title: "Wanderly – Smart Travel & Tourism Portal",
       category: "Full Stack",
       status: "Nov 2026 – Present",
-      icon: <Compass size={24} />,
+      icon: <Compass size={20} />,
+      image:
+        "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80",
       tech: ["React.js", "Java", "Spring Boot", "REST APIs", "MySQL"],
       description:
         "Full-stack travel and tourism platform enabling users to explore destinations, compare tour packages, search trips by budget, save favorites, and submit travel inquiries.",
-      github: "https://github.com/prathmesh235",
-      live: "https://github.com/prathmesh235"
+      highlights: [
+        "Destination explorer with budget-based filtering and package comparison",
+        "Wishlist / favorite destination saving and structured travel inquiry submission",
+        "React.js frontend integrated with Java Spring Boot REST APIs and MySQL"
+      ],
+      github: "https://github.com/prathmesh235?tab=repositories&q=wanderly",
+      live: "https://prathmesh235.github.io/Wanderly/",
+      isExternalLive: false
     },
     {
       title: "AI Smart Hospital Management System",
       category: "Full Stack",
       status: "Aug 2026 – Nov 2026",
-      icon: <Hospital size={24} />,
+      icon: <Hospital size={20} />,
+      image:
+        "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80",
       tech: ["React.js", "Spring Boot", "Java", "MySQL"],
       description:
         "Web-based healthcare platform featuring Admin, Doctor, and Patient modules with appointment booking, medical records, prescriptions, billing, and role-based authentication.",
-      github: "https://github.com/prathmesh235",
-      live: "https://github.com/prathmesh235"
+      highlights: [
+        "Separate role-based dashboards for Admin, Doctor, and Patient login",
+        "Digital appointment scheduling, prescriptions, medical history, and billing",
+        "RESTful backend powered by Spring Boot and MySQL relational database"
+      ],
+      github: "https://github.com/prathmesh235?tab=repositories&q=hospital",
+      live: "https://prathmesh235.github.io/AI-Smart-Hospital-Management-System/",
+      isExternalLive: false
     },
     {
       title: "JRB Pump Manufacture — BCA Motorwala",
       category: "Frontend",
       status: "Nov 2026",
-      icon: <Tractor size={24} />,
+      icon: <Tractor size={20} />,
+      image:
+        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
       tech: ["HTML5", "CSS3", "JavaScript", "WhatsApp API", "GitHub Pages"],
       description:
         "Responsive Agri-Tech business and creator portfolio serving 43.4K+ farmers across Maharashtra with smart WhatsApp lead validation, 6 service offerings, and a custom lightbox gallery.",
-      github: "https://github.com/prathmesh235",
-      live: "https://github.com/prathmesh235"
+      highlights: [
+        "Smart WhatsApp lead integration auto-formatting motor HP/phase inquiries",
+        "Showcased 6 core agricultural pump, copper rewinding & borewell offerings",
+        "Custom modal lightbox gallery with responsive grid & editorial typography"
+      ],
+      github: "https://github.com/prathmesh235?tab=repositories&q=pump",
+      live: "https://prathmesh235.github.io/JRB-Pump-Manufacture/",
+      isExternalLive: true
     },
     {
       title: "Spotify Clone – Music Streaming UI",
       category: "Frontend",
       status: "Feb 2026",
-      icon: <Music size={24} />,
+      icon: <Music size={20} />,
+      image:
+        "https://images.unsplash.com/photo-1614680376593-902f74cf0d41?auto=format&fit=crop&w=800&q=80",
       tech: ["HTML5", "CSS3", "Flexbox & Grid", "Responsive UI"],
       description:
         "Spotify-inspired music streaming web interface built with pure HTML and CSS, focusing on modern dark UI layout, sidebar navigation, playlist cards, and player controls.",
-      github: "https://github.com/prathmesh235",
-      live: "https://github.com/prathmesh235"
+      highlights: [
+        "Pixel-accurate dark theme layout with sticky sidebar and bottom music player",
+        "Responsive playlist & album card grids built with CSS Flexbox and Grid",
+        "Smooth hover transitions and clean typography hierarchy"
+      ],
+      github: "https://github.com/prathmesh235?tab=repositories&q=spotify",
+      live: "https://prathmesh235.github.io/Spotify-Clone/",
+      isExternalLive: true
     },
     {
       title: "Photography Page Sidebar Menu",
       category: "Frontend",
       status: "Jan 2026 – Feb 2026",
-      icon: <Camera size={24} />,
+      icon: <Camera size={20} />,
+      image:
+        "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=800&q=80",
       tech: ["HTML5", "CSS3", "Glassmorphism", "UI Design"],
       description:
         "Creative photography portfolio mini-project showcasing an interactive collapsible sidebar navigation menu with smooth CSS transitions and clean visual hierarchy.",
-      github: "https://github.com/prathmesh235",
-      live: "https://github.com/prathmesh235"
+      highlights: [
+        "Collapsible glassmorphic sidebar menu built with pure HTML & CSS",
+        "Smooth slide-in/out drawer animation and social media footer bar",
+        "Full-screen photography backdrop with balanced contrast"
+      ],
+      github: "https://github.com/prathmesh235?tab=repositories&q=photography",
+      live: "https://prathmesh235.github.io/Photography-Sidebar-Menu/",
+      isExternalLive: true
     },
     {
       title: "Interactive Quiz Application",
       category: "Frontend",
       status: "Jun 2026 – Jul 2026",
-      icon: <HelpCircle size={24} />,
+      icon: <HelpCircle size={20} />,
+      image:
+        "https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=800&q=80",
       tech: ["HTML5", "CSS3", "JavaScript"],
       description:
         "Responsive web-based quiz app featuring dynamic question rendering, instant answer validation, real-time score calculation, and mobile-friendly interface.",
-      github: "https://github.com/prathmesh235",
-      live: "https://github.com/prathmesh235"
+      highlights: [
+        "Dynamic question bank rendering with instant right/wrong visual feedback",
+        "Automated score calculation and detailed final result summary",
+        "Mobile-first responsive layout optimized for desktop and smartphones"
+      ],
+      github: "https://github.com/prathmesh235?tab=repositories&q=quiz",
+      live: "https://prathmesh235.github.io/Quiz-App/",
+      isExternalLive: true
     },
     {
       title: "Developer Portfolio Website",
       category: "Full Stack",
       status: "Sep 2026 – Live",
-      icon: <Globe size={24} />,
+      icon: <Globe size={20} />,
+      image:
+        "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
       tech: ["React", "Vite", "CSS3", "Vercel"],
       description:
         "Interactive personal developer portfolio showcasing full-stack projects, technical toolkit, education, and certifications with light/dark theme switching.",
+      highlights: [
+        "Interactive skill filter tabs and live code snippet switcher",
+        "Responsive project showcase with category filters and dark/light mode",
+        "Deployed continuously on Vercel via GitHub CI/CD"
+      ],
       github: "https://github.com/prathmesh235/Prathmesh-Portfolio",
-      live: "https://prathmesh-portfolio-three.vercel.app/"
+      live: "https://prathmesh-portfolio-three.vercel.app/",
+      isExternalLive: true
     }
   ];
 
@@ -311,7 +369,7 @@ public class TechStack {
 
   return (
     <div className="df-app">
-      {/* Navbar */}
+      {/* Glassmorphic Sticky Navbar */}
       <header className="df-header">
         <div className="df-container df-nav">
           <a href="#home" className="df-logo">
@@ -322,10 +380,10 @@ public class TechStack {
 
           <nav className={`df-nav-links ${mobileMenuOpen ? "open" : ""}`}>
             <a href="#skills" onClick={closeMenu}>Skills</a>
-            <a href="#experience" onClick={closeMenu}>Work Experience</a>
+            <a href="#experience" onClick={closeMenu}>Experience</a>
             <a href="#projects" onClick={closeMenu}>Projects</a>
             <a href="#achievements" onClick={closeMenu}>Certifications</a>
-            <a href="#contact" onClick={closeMenu}>Contact Me</a>
+            <a href="#contact" onClick={closeMenu}>Contact</a>
             <button
               className="df-theme-btn"
               onClick={() => setDarkMode(!darkMode)}
@@ -347,10 +405,14 @@ public class TechStack {
       </header>
 
       <main>
-        {/* Hero / Greeting Section */}
+        {/* Improved Hero / Greeting Skeleton */}
         <section id="home" className="df-section df-hero">
           <div className="df-container df-hero-grid">
             <div className="df-hero-text">
+              <div className="df-availability-pill">
+                <span className="df-pulse-dot" /> Open to Full Stack &amp; Java Internships
+              </div>
+
               <h1 className="df-hero-title">
                 Hi all, I&apos;m Prathmesh <span className="df-wave">👋</span>
               </h1>
@@ -390,8 +452,8 @@ public class TechStack {
               </div>
 
               <div className="df-hero-btns">
-                <a href="#contact" className="df-btn df-btn-primary">
-                  Contact Me
+                <a href="#projects" className="df-btn df-btn-primary">
+                  Explore Projects
                 </a>
                 <a
                   href="/Prathmesh_Panmand_Resume.pdf"
@@ -417,7 +479,7 @@ public class TechStack {
         </section>
 
         {/* Interactive What I Do & Skills Section */}
-        <section id="skills" className="df-section">
+        <section id="skills" className="df-section df-section-alt">
           <div className="df-container">
             <div className="df-skills-grid">
               {/* Interactive Code Card & Skill Spotlight */}
@@ -448,7 +510,7 @@ public class TechStack {
                   </pre>
                 </div>
 
-                {/* Live Selected Skill Spotlight Box (Without Percentage) */}
+                {/* Live Selected Skill Spotlight Box */}
                 <div className="df-skill-spotlight">
                   <div className="df-spotlight-top">
                     <span className="df-spotlight-badge">
@@ -473,7 +535,6 @@ public class TechStack {
                   CLICK OR HOVER ANY SKILL TO EXPLORE MY FULL-STACK TOOLKIT
                 </p>
 
-                {/* Category Filter Tabs */}
                 <div className="df-filter-tabs">
                   {skillCategories.map((cat) => (
                     <button
@@ -488,7 +549,6 @@ public class TechStack {
                   ))}
                 </div>
 
-                {/* Interactive Skill Cards Grid (No Percentage) */}
                 <div className="df-skill-cards-grid">
                   {filteredSkills.map((skill) => {
                     const isSelected = selectedSkill === skill.name;
@@ -531,7 +591,7 @@ public class TechStack {
               </div>
             </div>
 
-            {/* New Section Replacing Percentage Bars: Full-Stack Architecture & Workflow */}
+            {/* Full-Stack Architecture & Workflow Cards */}
             <div className="df-workflow-section">
               <h2 className="df-section-title">How I Build Applications</h2>
               <p className="df-section-tagline">
@@ -551,42 +611,43 @@ public class TechStack {
           </div>
         </section>
 
-        {/* Education Section */}
-        <section id="education" className="df-section">
-          <div className="df-container">
-            <h2 className="df-section-title">Education</h2>
-            <div className="df-edu-card">
-              <div className="df-edu-icon">
-                <GraduationCap size={34} />
-              </div>
-              <div className="df-edu-content">
-                <h3>Samarth College of Computer Science, Belhe</h3>
-                <h4>Bachelor of Computer Applications (BCA - Science)</h4>
-                <p className="df-muted">
-                  Savitribai Phule Pune University (SPPU) &bull; 2024 – 2027 &bull;{" "}
-                  <strong>Sem 4 SGPA: 8.45</strong>
-                </p>
-                <p className="df-edu-desc">
-                  Focused on Object-Oriented Programming in Java, Data Structures,
-                  Relational Database Management Systems (MySQL), and Full-Stack Web
-                  Technologies.
-                </p>
+        {/* Education & Experience Split Grid Skeleton */}
+        <section id="experience" className="df-section">
+          <div className="df-container df-edu-exp-grid">
+            {/* Education Column */}
+            <div>
+              <h2 className="df-section-title">Education</h2>
+              <p className="df-section-tagline">ACADEMIC BACKGROUND</p>
+              <div className="df-edu-card">
+                <div className="df-edu-icon">
+                  <GraduationCap size={30} />
+                </div>
+                <div className="df-edu-content">
+                  <h3>Samarth College of Computer Science, Belhe</h3>
+                  <h4>Bachelor of Computer Applications (BCA - Science)</h4>
+                  <p className="df-muted">
+                    Savitribai Phule Pune University (SPPU) &bull; 2024 – 2027
+                  </p>
+                  <div className="df-sgpa-badge">Sem 4 SGPA: 8.45</div>
+                  <p className="df-edu-desc">
+                    Focused on Object-Oriented Programming in Java, Data Structures,
+                    Relational Database Management Systems (MySQL), and Full-Stack Web
+                    Technologies.
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* Work Experience Section */}
-        <section id="experience" className="df-section">
-          <div className="df-container">
-            <h2 className="df-section-title">Work Experience</h2>
-            <div className="df-exp-grid">
+            {/* Work Experience Column */}
+            <div>
+              <h2 className="df-section-title">Work Experience</h2>
+              <p className="df-section-tagline">INTERNSHIP &amp; INDUSTRY TRAINING</p>
               <div className="df-exp-card">
                 <div className="df-exp-banner">
                   <span>TechnoSignia Software Training Institute</span>
                 </div>
                 <div className="df-exp-badge">
-                  <Briefcase size={26} />
+                  <Briefcase size={24} />
                 </div>
                 <div className="df-exp-body">
                   <h3>Java Full Stack Intern</h3>
@@ -605,14 +666,14 @@ public class TechStack {
           </div>
         </section>
 
-        {/* Featured Projects Section with Project Icons, Live Links & GitHub Links */}
-        <section id="projects" className="df-section">
+        {/* Featured Projects Section with Project Cover Images, Icons, Live & Repo Links */}
+        <section id="projects" className="df-section df-section-alt">
           <div className="df-container">
             <div className="df-projects-header">
               <div>
                 <h2 className="df-section-title">Projects</h2>
                 <p className="df-section-tagline">
-                  FULL-STACK &amp; FRONTEND PROJECTS SHOWCASED ON LINKEDIN &amp; GITHUB
+                  FULL-STACK &amp; FRONTEND PROJECTS WITH LIVE PREVIEW &amp; SOURCE REPOS
                 </p>
               </div>
 
@@ -633,17 +694,32 @@ public class TechStack {
 
             <div className="df-cards-grid">
               {filteredProjects.map((proj) => (
-                <div key={proj.title} className="df-card">
+                <div key={proj.title} className="df-card df-project-card">
                   <div>
-                    <div className="df-card-top">
-                      <div className="df-project-icon-box">{proj.icon}</div>
-                      <span className="df-status-badge">{proj.status}</span>
+                    {/* Related Project Cover Image + Floating Icon */}
+                    <div className="df-project-media">
+                      <img
+                        src={proj.image}
+                        alt={proj.title}
+                        className="df-project-img"
+                        loading="lazy"
+                      />
+                      <div className="df-project-img-overlay" />
+                      <div className="df-project-floating-icon">
+                        {proj.icon}
+                      </div>
+                      <span className="df-project-floating-status">
+                        {proj.status}
+                      </span>
                     </div>
-                    <h3>{proj.title}</h3>
-                    <p>{proj.description}</p>
+
+                    <div className="df-project-content">
+                      <h3>{proj.title}</h3>
+                      <p>{proj.description}</p>
+                    </div>
                   </div>
 
-                  <div>
+                  <div className="df-project-footer">
                     <div className="df-card-tags">
                       {proj.tech.map((t) => (
                         <span key={t} className="df-tag">
@@ -651,13 +727,35 @@ public class TechStack {
                         </span>
                       ))}
                     </div>
+
                     <div className="df-card-links">
-                      <a href={proj.github} target="_blank" rel="noreferrer">
+                      <a
+                        href={proj.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="df-link-repo"
+                      >
                         <Github size={16} /> GitHub Repo
                       </a>
-                      <a href={proj.live} target="_blank" rel="noreferrer">
-                        <ExternalLink size={16} /> Live Demo
-                      </a>
+
+                      {proj.isExternalLive ? (
+                        <a
+                          href={proj.live}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="df-link-live"
+                        >
+                          <ExternalLink size={16} /> Live Demo
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setPreviewProject(proj)}
+                          className="df-link-live df-link-btn"
+                        >
+                          <Play size={15} /> Live Preview
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -700,8 +798,13 @@ public class TechStack {
                     <p>{cert.desc}</p>
                   </div>
                   <div className="df-card-links">
-                    <a href={cert.link} target="_blank" rel="noreferrer">
-                      <ExternalLink size={16} /> View on LinkedIn
+                    <a
+                      href={cert.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="df-link-live"
+                    >
+                      <ExternalLink size={16} /> View Credential on LinkedIn
                     </a>
                   </div>
                 </div>
@@ -776,6 +879,83 @@ public class TechStack {
           </div>
         </section>
       </main>
+
+      {/* Interactive Project Live Preview Modal */}
+      {previewProject && (
+        <div
+          className="df-modal-backdrop"
+          onClick={() => setPreviewProject(null)}
+        >
+          <div
+            className="df-modal-card"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="df-modal-header">
+              <div className="df-modal-title-wrap">
+                <span className="df-project-icon-box">
+                  {previewProject.icon}
+                </span>
+                <div>
+                  <h3>{previewProject.title}</h3>
+                  <span className="df-muted">{previewProject.status}</span>
+                </div>
+              </div>
+              <button
+                className="df-modal-close"
+                onClick={() => setPreviewProject(null)}
+                aria-label="Close Preview"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <img
+              src={previewProject.image}
+              alt={previewProject.title}
+              className="df-modal-img"
+            />
+
+            <p className="df-modal-desc">{previewProject.description}</p>
+
+            <h4 className="df-modal-subhead">Key Features &amp; Architecture</h4>
+            <ul className="df-modal-list">
+              {previewProject.highlights.map((item) => (
+                <li key={item}>
+                  <CheckCircle2 size={16} className="df-accent-icon" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="df-card-tags">
+              {previewProject.tech.map((t) => (
+                <span key={t} className="df-tag">
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            <div className="df-modal-actions">
+              <a
+                href={previewProject.github}
+                target="_blank"
+                rel="noreferrer"
+                className="df-btn df-btn-outline"
+              >
+                <Github size={18} /> Open GitHub Repo
+              </a>
+              <a
+                href={previewProject.live}
+                target="_blank"
+                rel="noreferrer"
+                className="df-btn df-btn-primary"
+              >
+                <ExternalLink size={18} /> Open Live URL
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
 
       <footer className="df-footer">
         <p>Made with ❤️ by Prathmesh Panmand</p>
