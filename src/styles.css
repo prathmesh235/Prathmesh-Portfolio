@@ -277,7 +277,7 @@ body {
   grid-template-columns: 0.95fr 1.25fr;
   gap: 44px;
   align-items: start;
-  margin-bottom: 64px;
+  margin-bottom: 68px;
 }
 
 .df-skills-left {
@@ -362,7 +362,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .df-spotlight-badge {
@@ -378,10 +378,10 @@ body {
   border-radius: 20px;
 }
 
-.df-spotlight-percent {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--accent);
+.df-spotlight-category {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
 .df-skill-spotlight h4 {
@@ -396,24 +396,8 @@ body {
 }
 
 .df-skill-spotlight p {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: var(--text-secondary);
-  margin-bottom: 12px;
-}
-
-.df-mini-bar {
-  width: 100%;
-  height: 8px;
-  background-color: var(--surface-color);
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.df-mini-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent), #8c43ff);
-  border-radius: 10px;
-  transition: width 0.35s ease;
 }
 
 /* Filter Tabs */
@@ -450,7 +434,7 @@ body {
 /* Interactive Skill Tiles Grid */
 .df-skill-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
   gap: 12px;
   margin-bottom: 24px;
 }
@@ -460,7 +444,7 @@ body {
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: 10px;
-  padding: 12px 14px;
+  padding: 13px 14px;
   cursor: pointer;
   transition: all 0.2s ease;
   color: var(--text-primary);
@@ -487,21 +471,15 @@ body {
   align-items: center;
 }
 
-.df-skill-pct {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--accent);
-}
-
 .df-skill-name {
   font-weight: 700;
-  font-size: 0.95rem;
-  margin-bottom: 2px;
+  font-size: 0.96rem;
 }
 
 .df-skill-sub {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
+  font-weight: 500;
 }
 
 .df-do-list {
@@ -513,34 +491,59 @@ body {
   font-size: 0.98rem;
 }
 
-/* Proficiency Bars */
-.df-bars {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  margin-top: 24px;
+/* Full-Stack Architecture & Workflow Cards (Replaces Proficiency Bars) */
+.df-workflow-section {
+  padding-top: 20px;
 }
 
-.df-bar-label {
-  display: flex;
-  justify-content: space-between;
-  font-weight: 600;
-  margin-bottom: 8px;
+.df-workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
 }
 
-.df-bar-track {
-  width: 100%;
-  height: 16px;
-  background-color: var(--surface-color);
-  border-radius: 20px;
-  overflow: hidden;
+.df-workflow-card {
+  background-color: var(--card-bg);
   border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.df-bar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent), #8c43ff);
-  border-radius: 20px;
+.df-workflow-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.df-workflow-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.df-workflow-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+
+.df-workflow-sub {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.df-workflow-card p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
 }
 
 /* Education */
@@ -691,8 +694,15 @@ body {
   margin-bottom: 16px;
 }
 
-.df-accent-icon {
+.df-project-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background-color: var(--accent-soft);
   color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .df-status-badge {
@@ -706,7 +716,7 @@ body {
 }
 
 .df-card h3 {
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   margin-bottom: 10px;
 }
 
@@ -719,7 +729,7 @@ body {
 
 .df-card p {
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   margin-bottom: 18px;
 }
 
@@ -741,7 +751,8 @@ body {
 
 .df-card-links {
   display: flex;
-  gap: 16px;
+  justify-content: space-between;
+  gap: 12px;
   border-top: 1px solid var(--border-color);
   padding-top: 14px;
 }
@@ -751,9 +762,18 @@ body {
   align-items: center;
   gap: 6px;
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--accent);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background-color: var(--accent-soft);
+  transition: all 0.2s ease;
+}
+
+.df-card-links a:hover {
+  background-color: var(--accent);
+  color: #ffffff;
 }
 
 .df-center-cta {

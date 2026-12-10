@@ -9,21 +9,27 @@ import {
   MapPin,
   FileText,
   ExternalLink,
-  Code2,
   Server,
   Database,
-  Wrench,
   Award,
   Briefcase,
   GraduationCap,
-  Terminal,
   Send,
   Menu,
   X,
   Sparkles,
   Layers,
-  Cpu,
-  CheckCircle2
+  Compass,
+  Hospital,
+  Tractor,
+  Music,
+  Camera,
+  HelpCircle,
+  Globe,
+  ShieldCheck,
+  Rocket,
+  GitBranch,
+  Layout
 } from "lucide-react";
 import profileImg from "./assets/profile.jpg";
 import "./styles.css";
@@ -32,7 +38,7 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Interactive states for Skills, Code Terminal & Projects
+  // Interactive states
   const [activeSkillTab, setActiveSkillTab] = useState("All");
   const [selectedSkill, setSelectedSkill] = useState("Java");
   const [activeCodeFile, setActiveCodeFile] = useState("Developer.java");
@@ -51,79 +57,79 @@ export default function App() {
     {
       name: "Java",
       category: "Backend",
-      level: 88,
       tag: "Core & OOP",
-      detail: "Object-Oriented Programming, Collections, Exception Handling, and Backend Logic."
+      detail:
+        "Object-Oriented Programming, Collections, Exception Handling, and clean backend architecture."
     },
     {
       name: "Spring Boot",
       category: "Backend",
-      level: 82,
       tag: "REST & Security",
-      detail: "Building RESTful APIs, Spring MVC, Dependency Injection, and Role-Based Auth."
+      detail:
+        "Building scalable RESTful APIs, Spring MVC, Dependency Injection, and Role-Based Authentication."
     },
     {
       name: "React",
       category: "Frontend",
-      level: 85,
       tag: "SPA & Hooks",
-      detail: "Component-driven UI development with React Hooks, Vite, and state management."
+      detail:
+        "Component-driven UI development with React Hooks, Vite, and interactive state management."
     },
     {
       name: "JavaScript (ES6+)",
       category: "Frontend",
-      level: 85,
       tag: "Dynamic Web",
-      detail: "Async/Await, Fetch API, DOM manipulation, and modern ES6+ features."
+      detail:
+        "Async/Await, Fetch API, form validation, DOM manipulation, and modern ES6+ features."
     },
     {
       name: "REST APIs",
       category: "Backend",
-      level: 84,
       tag: "JSON / HTTP",
-      detail: "Designing clean CRUD endpoints and integrating frontend with backend services."
+      detail:
+        "Designing clean CRUD endpoints and integrating React frontends with Spring Boot services."
     },
     {
       name: "MySQL",
       category: "Database & Tools",
-      level: 82,
       tag: "RDBMS & SQL",
-      detail: "Relational schema design, 3NF normalization, joins, and query optimization."
+      detail:
+        "Relational schema design, 3NF normalization, complex joins, and query optimization."
     },
     {
       name: "JDBC",
       category: "Backend",
-      level: 80,
       tag: "DB Connectivity",
-      detail: "Connecting Java applications with MySQL databases using PreparedStatement."
+      detail:
+        "Connecting Java applications directly with MySQL databases using PreparedStatement."
     },
     {
       name: "HTML5 & CSS3",
       category: "Frontend",
-      level: 90,
       tag: "Responsive UI",
-      detail: "Semantic HTML, Flexbox, CSS Grid, animations, and mobile-first layouts."
+      detail:
+        "Semantic HTML, CSS Grid, Flexbox, custom properties, and mobile-first layouts."
     },
     {
       name: "Bootstrap",
       category: "Frontend",
-      level: 84,
       tag: "UI Framework",
-      detail: "Rapid responsive prototyping with Bootstrap grid and utility components."
+      detail:
+        "Rapid responsive interface building using Bootstrap grid and utility components."
     },
     {
       name: "Git & GitHub",
       category: "Database & Tools",
-      level: 85,
       tag: "Version Control",
-      detail: "Branching, commits, pull requests, and CI/CD deployment via Vercel."
+      detail:
+        "Branching, commits, pull requests, and continuous deployment via Vercel & GitHub Pages."
     },
     {
       name: "Postman",
       category: "Database & Tools",
-      level: 85,
       tag: "API Testing",
-      detail: "Testing REST endpoints, auth headers, and JSON payloads."
+      detail:
+        "Testing REST endpoints, auth headers, status codes, and JSON payloads."
     }
   ];
 
@@ -156,40 +162,87 @@ public class TechStack {
 }`
   };
 
-  const proficiency = [
-    { stack: "Frontend (React, JavaScript, HTML/CSS, Bootstrap)", percent: 86 },
-    { stack: "Backend (Java, Spring Boot, JDBC, REST APIs)", percent: 82 },
-    { stack: "Database & Dev Tools (MySQL, Git, GitHub, Postman)", percent: 83 }
+  // Replaced Percentage Bars with Development Architecture & Workflow Cards
+  const workflowPillars = [
+    {
+      title: "Frontend Engineering",
+      subtitle: "React, JavaScript, HTML5, CSS3 & Bootstrap",
+      desc: "Crafting responsive, mobile-first interfaces with interactive components, clean typography, and smooth user journeys.",
+      icon: <Layout size={24} />
+    },
+    {
+      title: "Backend & REST APIs",
+      subtitle: "Java, Spring Boot & JDBC",
+      desc: "Developing modular backend services, role-based access control, and structured RESTful endpoints.",
+      icon: <ShieldCheck size={24} />
+    },
+    {
+      title: "Database Architecture",
+      subtitle: "MySQL & Relational Modeling",
+      desc: "Designing normalized schemas, managing entity relationships, and ensuring reliable data persistence.",
+      icon: <Database size={24} />
+    },
+    {
+      title: "Testing & Cloud Deploy",
+      subtitle: "Postman, Git, GitHub & Vercel",
+      desc: "Verifying API contracts with Postman and shipping production builds via Git workflows to Vercel & GitHub Pages.",
+      icon: <Rocket size={24} />
+    }
   ];
 
   const projects = [
     {
-      title: "AI Smart Hospital Management System",
+      title: "Wanderly – Smart Travel & Tourism Portal",
       category: "Full Stack",
-      status: "Aug 2026 – In Development",
-      tech: ["React", "Spring Boot", "Java", "MySQL"],
+      status: "Nov 2026 – Present",
+      icon: <Compass size={24} />,
+      tech: ["React.js", "Java", "Spring Boot", "REST APIs", "MySQL"],
       description:
-        "Full-stack hospital management platform with dedicated Admin, Doctor, and Patient dashboards, role-based authentication, and RESTful APIs for appointment and patient management.",
+        "Full-stack travel and tourism platform enabling users to explore destinations, compare tour packages, search trips by budget, save favorites, and submit travel inquiries.",
       github: "https://github.com/prathmesh235",
       live: "https://github.com/prathmesh235"
     },
     {
-      title: "JRB Pump Manufacture – Business Web App",
-      category: "Frontend",
-      status: "2026 – Featured",
-      tech: ["React", "Vite", "Modern CSS", "Responsive UI"],
+      title: "AI Smart Hospital Management System",
+      category: "Full Stack",
+      status: "Aug 2026 – Nov 2026",
+      icon: <Hospital size={24} />,
+      tech: ["React.js", "Spring Boot", "Java", "MySQL"],
       description:
-        "Industrial product showcase and business web application designed for JRB Pump Manufacture with clean catalog navigation, product specifications, and inquiry flow.",
+        "Web-based healthcare platform featuring Admin, Doctor, and Patient modules with appointment booking, medical records, prescriptions, billing, and role-based authentication.",
       github: "https://github.com/prathmesh235",
-      live: "https://prathmesh-portfolio-three.vercel.app/"
+      live: "https://github.com/prathmesh235"
     },
     {
-      title: "AI-Powered Java Chatbot",
-      category: "Java & AI",
-      status: "Aug 2026 – Completed",
-      tech: ["Java", "OOP", "NLP Logic", "Console/GUI"],
+      title: "JRB Pump Manufacture — BCA Motorwala",
+      category: "Frontend",
+      status: "Nov 2026",
+      icon: <Tractor size={24} />,
+      tech: ["HTML5", "CSS3", "JavaScript", "WhatsApp API", "GitHub Pages"],
       description:
-        "Intelligent conversational assistant built in Java utilizing object-oriented design patterns, intent matching, and dynamic response handling.",
+        "Responsive Agri-Tech business and creator portfolio serving 43.4K+ farmers across Maharashtra with smart WhatsApp lead validation, 6 service offerings, and a custom lightbox gallery.",
+      github: "https://github.com/prathmesh235",
+      live: "https://github.com/prathmesh235"
+    },
+    {
+      title: "Spotify Clone – Music Streaming UI",
+      category: "Frontend",
+      status: "Feb 2026",
+      icon: <Music size={24} />,
+      tech: ["HTML5", "CSS3", "Flexbox & Grid", "Responsive UI"],
+      description:
+        "Spotify-inspired music streaming web interface built with pure HTML and CSS, focusing on modern dark UI layout, sidebar navigation, playlist cards, and player controls.",
+      github: "https://github.com/prathmesh235",
+      live: "https://github.com/prathmesh235"
+    },
+    {
+      title: "Photography Page Sidebar Menu",
+      category: "Frontend",
+      status: "Jan 2026 – Feb 2026",
+      icon: <Camera size={24} />,
+      tech: ["HTML5", "CSS3", "Glassmorphism", "UI Design"],
+      description:
+        "Creative photography portfolio mini-project showcasing an interactive collapsible sidebar navigation menu with smooth CSS transitions and clean visual hierarchy.",
       github: "https://github.com/prathmesh235",
       live: "https://github.com/prathmesh235"
     },
@@ -197,6 +250,7 @@ public class TechStack {
       title: "Interactive Quiz Application",
       category: "Frontend",
       status: "Jun 2026 – Jul 2026",
+      icon: <HelpCircle size={24} />,
       tech: ["HTML5", "CSS3", "JavaScript"],
       description:
         "Responsive web-based quiz app featuring dynamic question rendering, instant answer validation, real-time score calculation, and mobile-friendly interface.",
@@ -204,28 +258,19 @@ public class TechStack {
       live: "https://github.com/prathmesh235"
     },
     {
-      title: "Core Java & OOP Practice Suite",
-      category: "Java & AI",
-      status: "Open Source Repo",
-      tech: ["Java", "Interfaces", "Collections", "DSA"],
-      description:
-        "Structured GitHub repository containing practical implementations of Java interfaces, OOP concepts, data structures, and algorithmic problem-solving.",
-      github: "https://github.com/prathmesh235/JAVA",
-      live: "https://github.com/prathmesh235/JAVA"
-    },
-    {
       title: "Developer Portfolio Website",
       category: "Full Stack",
       status: "Sep 2026 – Live",
+      icon: <Globe size={24} />,
       tech: ["React", "Vite", "CSS3", "Vercel"],
       description:
-        "Interactive personal developer portfolio showcasing full-stack projects, technical proficiencies, education, and certifications with light/dark theme switching.",
+        "Interactive personal developer portfolio showcasing full-stack projects, technical toolkit, education, and certifications with light/dark theme switching.",
       github: "https://github.com/prathmesh235/Prathmesh-Portfolio",
       live: "https://prathmesh-portfolio-three.vercel.app/"
     }
   ];
 
-  const projectCategories = ["All", "Full Stack", "Frontend", "Java & AI"];
+  const projectCategories = ["All", "Full Stack", "Frontend"];
 
   const filteredProjects =
     activeProjectFilter === "All"
@@ -375,7 +420,7 @@ public class TechStack {
         <section id="skills" className="df-section">
           <div className="df-container">
             <div className="df-skills-grid">
-              {/* Interactive Code Card */}
+              {/* Interactive Code Card & Skill Spotlight */}
               <div className="df-skills-left">
                 <div className="df-code-card">
                   <div className="df-code-header">
@@ -403,14 +448,14 @@ public class TechStack {
                   </pre>
                 </div>
 
-                {/* Live Selected Skill Spotlight Box */}
+                {/* Live Selected Skill Spotlight Box (Without Percentage) */}
                 <div className="df-skill-spotlight">
                   <div className="df-spotlight-top">
                     <span className="df-spotlight-badge">
-                      <Sparkles size={14} /> Skill Spotlight
+                      <Sparkles size={14} /> Active Skill Focus
                     </span>
-                    <span className="df-spotlight-percent">
-                      {activeSkillObj.level}% Proficiency
+                    <span className="df-spotlight-category">
+                      {activeSkillObj.category}
                     </span>
                   </div>
                   <h4>
@@ -418,12 +463,6 @@ public class TechStack {
                     <span className="df-spotlight-tag">({activeSkillObj.tag})</span>
                   </h4>
                   <p>{activeSkillObj.detail}</p>
-                  <div className="df-mini-bar">
-                    <div
-                      className="df-mini-fill"
-                      style={{ width: `${activeSkillObj.level}%` }}
-                    />
-                  </div>
                 </div>
               </div>
 
@@ -431,7 +470,7 @@ public class TechStack {
               <div className="df-skills-right">
                 <h2 className="df-section-title">What I Do</h2>
                 <p className="df-section-tagline">
-                  CLICK ANY SKILL OR FILTER BY STACK TO EXPLORE MY TECHNICAL TOOLKIT
+                  CLICK OR HOVER ANY SKILL TO EXPLORE MY FULL-STACK TOOLKIT
                 </p>
 
                 {/* Category Filter Tabs */}
@@ -449,7 +488,7 @@ public class TechStack {
                   ))}
                 </div>
 
-                {/* Interactive Skill Cards Grid */}
+                {/* Interactive Skill Cards Grid (No Percentage) */}
                 <div className="df-skill-cards-grid">
                   {filteredSkills.map((skill) => {
                     const isSelected = selectedSkill === skill.name;
@@ -467,10 +506,9 @@ public class TechStack {
                           <span className="df-skill-icon">
                             {getCategoryIcon(skill.category)}
                           </span>
-                          <span className="df-skill-pct">{skill.level}%</span>
+                          <span className="df-skill-sub">{skill.tag}</span>
                         </div>
                         <div className="df-skill-name">{skill.name}</div>
-                        <div className="df-skill-sub">{skill.tag}</div>
                       </button>
                     );
                   })}
@@ -486,29 +524,26 @@ public class TechStack {
                     authentication using Java, Spring Boot &amp; JDBC
                   </li>
                   <li>
-                    ⚡ Design relational databases in MySQL and test endpoints
-                    with Postman
+                    ⚡ Design relational databases in MySQL and verify API
+                    endpoints with Postman
                   </li>
                 </ul>
               </div>
             </div>
 
-            {/* Overall Proficiency Bars */}
-            <div className="df-proficiency">
-              <h2 className="df-section-title">Proficiency</h2>
-              <div className="df-bars">
-                {proficiency.map((item) => (
-                  <div key={item.stack} className="df-bar-item">
-                    <div className="df-bar-label">
-                      <span>{item.stack}</span>
-                      <span>{item.percent}%</span>
-                    </div>
-                    <div className="df-bar-track">
-                      <div
-                        className="df-bar-fill"
-                        style={{ width: `${item.percent}%` }}
-                      />
-                    </div>
+            {/* New Section Replacing Percentage Bars: Full-Stack Architecture & Workflow */}
+            <div className="df-workflow-section">
+              <h2 className="df-section-title">How I Build Applications</h2>
+              <p className="df-section-tagline">
+                END-TO-END FULL-STACK DEVELOPMENT ARCHITECTURE &amp; WORKFLOW
+              </p>
+              <div className="df-workflow-grid">
+                {workflowPillars.map((pillar) => (
+                  <div key={pillar.title} className="df-workflow-card">
+                    <div className="df-workflow-icon">{pillar.icon}</div>
+                    <h3>{pillar.title}</h3>
+                    <span className="df-workflow-sub">{pillar.subtitle}</span>
+                    <p>{pillar.desc}</p>
                   </div>
                 ))}
               </div>
@@ -570,14 +605,14 @@ public class TechStack {
           </div>
         </section>
 
-        {/* Featured Projects Section with Filter */}
+        {/* Featured Projects Section with Project Icons, Live Links & GitHub Links */}
         <section id="projects" className="df-section">
           <div className="df-container">
             <div className="df-projects-header">
               <div>
                 <h2 className="df-section-title">Projects</h2>
                 <p className="df-section-tagline">
-                  FEATURED FULL-STACK, FRONTEND &amp; JAVA APPLICATIONS
+                  FULL-STACK &amp; FRONTEND PROJECTS SHOWCASED ON LINKEDIN &amp; GITHUB
                 </p>
               </div>
 
@@ -601,7 +636,7 @@ public class TechStack {
                 <div key={proj.title} className="df-card">
                   <div>
                     <div className="df-card-top">
-                      <Terminal size={24} className="df-accent-icon" />
+                      <div className="df-project-icon-box">{proj.icon}</div>
                       <span className="df-status-badge">{proj.status}</span>
                     </div>
                     <h3>{proj.title}</h3>
@@ -618,10 +653,10 @@ public class TechStack {
                     </div>
                     <div className="df-card-links">
                       <a href={proj.github} target="_blank" rel="noreferrer">
-                        <Github size={16} /> Source Code
+                        <Github size={16} /> GitHub Repo
                       </a>
                       <a href={proj.live} target="_blank" rel="noreferrer">
-                        <ExternalLink size={16} /> Live / Repo
+                        <ExternalLink size={16} /> Live Demo
                       </a>
                     </div>
                   </div>
@@ -636,7 +671,7 @@ public class TechStack {
                 rel="noreferrer"
                 className="df-btn df-btn-primary"
               >
-                Explore All 15+ Repositories on GitHub
+                <GitBranch size={18} /> View All Repositories on GitHub
               </a>
             </div>
           </div>
@@ -655,7 +690,9 @@ public class TechStack {
                 <div key={cert.title} className="df-card df-cert-card">
                   <div>
                     <div className="df-card-top">
-                      <Award size={28} className="df-accent-icon" />
+                      <div className="df-project-icon-box">
+                        <Award size={24} />
+                      </div>
                       <span className="df-status-badge">{cert.date}</span>
                     </div>
                     <h3>{cert.title}</h3>
