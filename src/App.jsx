@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Sun,
   Moon,
@@ -36,7 +36,46 @@ import {
 import profileImg from "./assets/profile.jpg";
 import "./styles.css";
 
+// Reusable Scroll Reveal Component (Mimics DeveloperFolio Fade/Slide Effects)
+function Reveal({
+  children,
+  direction = "up",
+  delay = 0,
+  className = ""
+}) {
+  const [isVisible, setIsVisible] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+    );
+
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className={`df-reveal df-reveal-${direction} ${
+        isVisible ? "is-visible" : ""
+      } ${className}`}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      {children}
+    </div>
+  );
+}
+
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true);
   const [darkMode, setDarkMode] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -46,6 +85,12 @@ export default function App() {
   const [activeCodeFile, setActiveCodeFile] = useState("Developer.java");
   const [activeProjectFilter, setActiveProjectFilter] = useState("All");
   const [previewProject, setPreviewProject] = useState(null);
+
+  // DeveloperFolio Intro Splash Timer
+  useEffect(() => {
+    const timer = setTimeout(() => setShowSplash(false), 1400);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute(
@@ -367,6 +412,23 @@ public class TechStack {
     return <Database size={16} />;
   };
 
+  if (showSplash) {
+    return (
+      <div className="df-splash-screen">
+        <div className="df-splash-content">
+          <div className="df-splash-logo">
+            <span className="df-bracket">&lt;</span>
+            <span>Prathmesh Panmand</span>
+            <span className="df-bracket">/&gt;</span>
+          </div>
+          <div className="df-splash-bar">
+            <div className="df-splash-progress" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="df-app">
       {/* Glassmorphic Sticky Navbar */}
@@ -405,76 +467,80 @@ public class TechStack {
       </header>
 
       <main>
-        {/* Improved Hero / Greeting Skeleton */}
+        {/* Hero / Greeting Section with Left & Right Entrance */}
         <section id="home" className="df-section df-hero">
           <div className="df-container df-hero-grid">
-            <div className="df-hero-text">
-              <div className="df-availability-pill">
-                <span className="df-pulse-dot" /> Open to Full Stack &amp; Java Internships
-              </div>
+            <Reveal direction="right" delay={50}>
+              <div className="df-hero-text">
+                <div className="df-availability-pill">
+                  <span className="df-pulse-dot" /> Open to Full Stack &amp; Java Internships
+                </div>
 
-              <h1 className="df-hero-title">
-                Hi all, I&apos;m Prathmesh <span className="df-wave">👋</span>
-              </h1>
-              <p className="df-hero-subtitle">
-                Aspiring <strong>Full Stack Developer</strong> 🚀 skilled in{" "}
-                <strong>Java, Spring Boot, React, JavaScript, and MySQL</strong>.
-                Passionate about building full-stack web applications with REST
-                APIs and role-based authentication.
-              </p>
+                <h1 className="df-hero-title">
+                  Hi all, I&apos;m Prathmesh <span className="df-wave">👋</span>
+                </h1>
+                <p className="df-hero-subtitle">
+                  Aspiring <strong>Full Stack Developer</strong> 🚀 skilled in{" "}
+                  <strong>Java, Spring Boot, React, JavaScript, and MySQL</strong>.
+                  Passionate about building full-stack web applications with REST
+                  APIs and role-based authentication.
+                </p>
 
-              <div className="df-socials">
-                <a
-                  href="https://github.com/prathmesh235"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="df-social-icon github"
-                  aria-label="GitHub"
-                >
-                  <Github size={20} />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/prathmesh-panmand"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="df-social-icon linkedin"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin size={20} />
-                </a>
-                <a
-                  href="mailto:prathmeshpanmand23@gmail.com"
-                  className="df-social-icon gmail"
-                  aria-label="Email"
-                >
-                  <Mail size={20} />
-                </a>
-              </div>
+                <div className="df-socials">
+                  <a
+                    href="https://github.com/prathmesh235"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="df-social-icon github"
+                    aria-label="GitHub"
+                  >
+                    <Github size={20} />
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/prathmesh-panmand"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="df-social-icon linkedin"
+                    aria-label="LinkedIn"
+                  >
+                    <Linkedin size={20} />
+                  </a>
+                  <a
+                    href="mailto:prathmeshpanmand23@gmail.com"
+                    className="df-social-icon gmail"
+                    aria-label="Email"
+                  >
+                    <Mail size={20} />
+                  </a>
+                </div>
 
-              <div className="df-hero-btns">
-                <a href="#projects" className="df-btn df-btn-primary">
-                  Explore Projects
-                </a>
-                <a
-                  href="/Prathmesh_Panmand_Resume.pdf"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="df-btn df-btn-outline"
-                >
-                  <FileText size={18} /> See My Resume
-                </a>
+                <div className="df-hero-btns">
+                  <a href="#projects" className="df-btn df-btn-primary">
+                    Explore Projects
+                  </a>
+                  <a
+                    href="/Prathmesh_Panmand_Resume.pdf"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="df-btn df-btn-outline"
+                  >
+                    <FileText size={18} /> See My Resume
+                  </a>
+                </div>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="df-hero-visual">
-              <div className="df-avatar-ring">
-                <img
-                  src={profileImg}
-                  alt="Prathmesh Panmand"
-                  className="df-avatar"
-                />
+            <Reveal direction="left" delay={180}>
+              <div className="df-hero-visual">
+                <div className="df-avatar-ring">
+                  <img
+                    src={profileImg}
+                    alt="Prathmesh Panmand"
+                    className="df-avatar"
+                  />
+                </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -482,129 +548,143 @@ public class TechStack {
         <section id="skills" className="df-section df-section-alt">
           <div className="df-container">
             <div className="df-skills-grid">
-              {/* Interactive Code Card & Skill Spotlight */}
-              <div className="df-skills-left">
-                <div className="df-code-card">
-                  <div className="df-code-header">
-                    <div className="df-dots">
-                      <span className="dot red" />
-                      <span className="dot yellow" />
-                      <span className="dot green" />
+              {/* Left Slide-In Code Card & Skill Spotlight */}
+              <Reveal direction="right" delay={80}>
+                <div className="df-skills-left">
+                  <div className="df-code-card">
+                    <div className="df-code-header">
+                      <div className="df-dots">
+                        <span className="dot red" />
+                        <span className="dot yellow" />
+                        <span className="dot green" />
+                      </div>
+                      <div className="df-code-tabs">
+                        {Object.keys(codeSnippets).map((fileName) => (
+                          <button
+                            key={fileName}
+                            className={`df-code-tab ${
+                              activeCodeFile === fileName ? "active" : ""
+                            }`}
+                            onClick={() => setActiveCodeFile(fileName)}
+                          >
+                            {fileName}
+                          </button>
+                        ))}
+                      </div>
                     </div>
-                    <div className="df-code-tabs">
-                      {Object.keys(codeSnippets).map((fileName) => (
-                        <button
-                          key={fileName}
-                          className={`df-code-tab ${
-                            activeCodeFile === fileName ? "active" : ""
-                          }`}
-                          onClick={() => setActiveCodeFile(fileName)}
-                        >
-                          {fileName}
-                        </button>
-                      ))}
+                    <pre className="df-code-body">
+                      {codeSnippets[activeCodeFile]}
+                    </pre>
+                  </div>
+
+                  {/* Live Selected Skill Spotlight Box */}
+                  <div className="df-skill-spotlight">
+                    <div className="df-spotlight-top">
+                      <span className="df-spotlight-badge">
+                        <Sparkles size={14} /> Active Skill Focus
+                      </span>
+                      <span className="df-spotlight-category">
+                        {activeSkillObj.category}
+                      </span>
                     </div>
+                    <h4>
+                      {activeSkillObj.name}{" "}
+                      <span className="df-spotlight-tag">({activeSkillObj.tag})</span>
+                    </h4>
+                    <p>{activeSkillObj.detail}</p>
                   </div>
-                  <pre className="df-code-body">
-                    {codeSnippets[activeCodeFile]}
-                  </pre>
                 </div>
+              </Reveal>
 
-                {/* Live Selected Skill Spotlight Box */}
-                <div className="df-skill-spotlight">
-                  <div className="df-spotlight-top">
-                    <span className="df-spotlight-badge">
-                      <Sparkles size={14} /> Active Skill Focus
-                    </span>
-                    <span className="df-spotlight-category">
-                      {activeSkillObj.category}
-                    </span>
-                  </div>
-                  <h4>
-                    {activeSkillObj.name}{" "}
-                    <span className="df-spotlight-tag">({activeSkillObj.tag})</span>
-                  </h4>
-                  <p>{activeSkillObj.detail}</p>
-                </div>
-              </div>
+              {/* Right Slide-In Interactive Skills Matrix */}
+              <Reveal direction="left" delay={140}>
+                <div className="df-skills-right">
+                  <h2 className="df-section-title">What I Do</h2>
+                  <p className="df-section-tagline">
+                    CLICK OR HOVER ANY SKILL TO EXPLORE MY FULL-STACK TOOLKIT
+                  </p>
 
-              {/* Right Side Interactive Skills Matrix */}
-              <div className="df-skills-right">
-                <h2 className="df-section-title">What I Do</h2>
-                <p className="df-section-tagline">
-                  CLICK OR HOVER ANY SKILL TO EXPLORE MY FULL-STACK TOOLKIT
-                </p>
-
-                <div className="df-filter-tabs">
-                  {skillCategories.map((cat) => (
-                    <button
-                      key={cat}
-                      className={`df-filter-btn ${
-                        activeSkillTab === cat ? "active" : ""
-                      }`}
-                      onClick={() => setActiveSkillTab(cat)}
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="df-skill-cards-grid">
-                  {filteredSkills.map((skill) => {
-                    const isSelected = selectedSkill === skill.name;
-                    return (
+                  <div className="df-filter-tabs">
+                    {skillCategories.map((cat) => (
                       <button
-                        type="button"
-                        key={skill.name}
-                        onClick={() => setSelectedSkill(skill.name)}
-                        onMouseEnter={() => setSelectedSkill(skill.name)}
-                        className={`df-skill-tile ${
-                          isSelected ? "selected" : ""
+                        key={cat}
+                        className={`df-filter-btn ${
+                          activeSkillTab === cat ? "active" : ""
                         }`}
+                        onClick={() => setActiveSkillTab(cat)}
                       >
-                        <div className="df-skill-tile-head">
-                          <span className="df-skill-icon">
-                            {getCategoryIcon(skill.category)}
-                          </span>
-                          <span className="df-skill-sub">{skill.tag}</span>
-                        </div>
-                        <div className="df-skill-name">{skill.name}</div>
+                        {cat}
                       </button>
-                    );
-                  })}
-                </div>
+                    ))}
+                  </div>
 
-                <ul className="df-do-list">
-                  <li>
-                    ⚡ Develop responsive Front-End interfaces using React,
-                    JavaScript, Bootstrap, HTML5 &amp; CSS3
-                  </li>
-                  <li>
-                    ⚡ Build secure Back-End REST APIs and role-based
-                    authentication using Java, Spring Boot &amp; JDBC
-                  </li>
-                  <li>
-                    ⚡ Design relational databases in MySQL and verify API
-                    endpoints with Postman
-                  </li>
-                </ul>
-              </div>
+                  <div className="df-skill-cards-grid">
+                    {filteredSkills.map((skill, idx) => {
+                      const isSelected = selectedSkill === skill.name;
+                      return (
+                        <button
+                          type="button"
+                          key={skill.name}
+                          onClick={() => setSelectedSkill(skill.name)}
+                          onMouseEnter={() => setSelectedSkill(skill.name)}
+                          style={{ animationDelay: `${idx * 45}ms` }}
+                          className={`df-skill-tile df-pop-item ${
+                            isSelected ? "selected" : ""
+                          }`}
+                        >
+                          <div className="df-skill-tile-head">
+                            <span className="df-skill-icon">
+                              {getCategoryIcon(skill.category)}
+                            </span>
+                            <span className="df-skill-sub">{skill.tag}</span>
+                          </div>
+                          <div className="df-skill-name">{skill.name}</div>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <ul className="df-do-list">
+                    <li>
+                      ⚡ Develop responsive Front-End interfaces using React,
+                      JavaScript, Bootstrap, HTML5 &amp; CSS3
+                    </li>
+                    <li>
+                      ⚡ Build secure Back-End REST APIs and role-based
+                      authentication using Java, Spring Boot &amp; JDBC
+                    </li>
+                    <li>
+                      ⚡ Design relational databases in MySQL and verify API
+                      endpoints with Postman
+                    </li>
+                  </ul>
+                </div>
+              </Reveal>
             </div>
 
-            {/* Full-Stack Architecture & Workflow Cards */}
+            {/* Staggered Full-Stack Architecture & Workflow Cards */}
             <div className="df-workflow-section">
-              <h2 className="df-section-title">How I Build Applications</h2>
-              <p className="df-section-tagline">
-                END-TO-END FULL-STACK DEVELOPMENT ARCHITECTURE &amp; WORKFLOW
-              </p>
+              <Reveal direction="up">
+                <h2 className="df-section-title">How I Build Applications</h2>
+                <p className="df-section-tagline">
+                  END-TO-END FULL-STACK DEVELOPMENT ARCHITECTURE &amp; WORKFLOW
+                </p>
+              </Reveal>
               <div className="df-workflow-grid">
-                {workflowPillars.map((pillar) => (
-                  <div key={pillar.title} className="df-workflow-card">
-                    <div className="df-workflow-icon">{pillar.icon}</div>
-                    <h3>{pillar.title}</h3>
-                    <span className="df-workflow-sub">{pillar.subtitle}</span>
-                    <p>{pillar.desc}</p>
-                  </div>
+                {workflowPillars.map((pillar, index) => (
+                  <Reveal
+                    key={pillar.title}
+                    direction="up"
+                    delay={index * 110}
+                    className="df-reveal-stretch"
+                  >
+                    <div className="df-workflow-card">
+                      <div className="df-workflow-icon">{pillar.icon}</div>
+                      <h3>{pillar.title}</h3>
+                      <span className="df-workflow-sub">{pillar.subtitle}</span>
+                      <p>{pillar.desc}</p>
+                    </div>
+                  </Reveal>
                 ))}
               </div>
             </div>
@@ -615,199 +695,222 @@ public class TechStack {
         <section id="experience" className="df-section">
           <div className="df-container df-edu-exp-grid">
             {/* Education Column */}
-            <div>
-              <h2 className="df-section-title">Education</h2>
-              <p className="df-section-tagline">ACADEMIC BACKGROUND</p>
-              <div className="df-edu-card">
-                <div className="df-edu-icon">
-                  <GraduationCap size={30} />
-                </div>
-                <div className="df-edu-content">
-                  <h3>Samarth College of Computer Science, Belhe</h3>
-                  <h4>Bachelor of Computer Applications (BCA - Science)</h4>
-                  <p className="df-muted">
-                    Savitribai Phule Pune University (SPPU) &bull; 2024 – 2027
-                  </p>
-                  <div className="df-sgpa-badge">Sem 4 SGPA: 8.45</div>
-                  <p className="df-edu-desc">
-                    Focused on Object-Oriented Programming in Java, Data Structures,
-                    Relational Database Management Systems (MySQL), and Full-Stack Web
-                    Technologies.
-                  </p>
+            <Reveal direction="right" delay={60} className="df-reveal-stretch">
+              <div>
+                <h2 className="df-section-title">Education</h2>
+                <p className="df-section-tagline">ACADEMIC BACKGROUND</p>
+                <div className="df-edu-card">
+                  <div className="df-edu-icon">
+                    <GraduationCap size={30} />
+                  </div>
+                  <div className="df-edu-content">
+                    <h3>Samarth College of Computer Science, Belhe</h3>
+                    <h4>Bachelor of Computer Applications (BCA - Science)</h4>
+                    <p className="df-muted">
+                      Savitribai Phule Pune University (SPPU) &bull; 2024 – 2027
+                    </p>
+                    <div className="df-sgpa-badge">Sem 4 SGPA: 8.45</div>
+                    <p className="df-edu-desc">
+                      Focused on Object-Oriented Programming in Java, Data Structures,
+                      Relational Database Management Systems (MySQL), and Full-Stack Web
+                      Technologies.
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Work Experience Column */}
-            <div>
-              <h2 className="df-section-title">Work Experience</h2>
-              <p className="df-section-tagline">INTERNSHIP &amp; INDUSTRY TRAINING</p>
-              <div className="df-exp-card">
-                <div className="df-exp-banner">
-                  <span>TechnoSignia Software Training Institute</span>
-                </div>
-                <div className="df-exp-badge">
-                  <Briefcase size={24} />
-                </div>
-                <div className="df-exp-body">
-                  <h3>Java Full Stack Intern</h3>
-                  <p className="df-exp-date">Oct 2026 – Present &bull; Pune, Maharashtra</p>
-                  <p className="df-exp-desc">
-                    Selected for a 3-month Java Full Stack internship through a
-                    competitive interview process (selection confirmed on 8 October 2026).
-                  </p>
-                  <ul>
-                    <li>Developing full-stack web applications with Java, Spring Boot, React &amp; MySQL.</li>
-                    <li>Building RESTful APIs and implementing end-to-end backend-frontend integration.</li>
-                  </ul>
+            <Reveal direction="left" delay={150} className="df-reveal-stretch">
+              <div>
+                <h2 className="df-section-title">Work Experience</h2>
+                <p className="df-section-tagline">INTERNSHIP &amp; INDUSTRY TRAINING</p>
+                <div className="df-exp-card">
+                  <div className="df-exp-banner">
+                    <span>TechnoSignia Software Training Institute</span>
+                  </div>
+                  <div className="df-exp-badge">
+                    <Briefcase size={24} />
+                  </div>
+                  <div className="df-exp-body">
+                    <h3>Java Full Stack Intern</h3>
+                    <p className="df-exp-date">Oct 2026 – Present &bull; Pune, Maharashtra</p>
+                    <p className="df-exp-desc">
+                      Selected for a 3-month Java Full Stack internship through a
+                      competitive interview process (selection confirmed on 8 October 2026).
+                    </p>
+                    <ul>
+                      <li>Developing full-stack web applications with Java, Spring Boot, React &amp; MySQL.</li>
+                      <li>Building RESTful APIs and implementing end-to-end backend-frontend integration.</li>
+                    </ul>
+                  </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
-        {/* Featured Projects Section with Project Cover Images, Icons, Live & Repo Links */}
+        {/* Featured Projects Section with Card-by-Card Staggered Reveal */}
         <section id="projects" className="df-section df-section-alt">
           <div className="df-container">
-            <div className="df-projects-header">
-              <div>
-                <h2 className="df-section-title">Projects</h2>
-                <p className="df-section-tagline">
-                  FULL-STACK &amp; FRONTEND PROJECTS WITH LIVE PREVIEW &amp; SOURCE REPOS
-                </p>
-              </div>
+            <Reveal direction="up">
+              <div className="df-projects-header">
+                <div>
+                  <h2 className="df-section-title">Projects</h2>
+                  <p className="df-section-tagline">
+                    FULL-STACK &amp; FRONTEND PROJECTS WITH LIVE PREVIEW &amp; SOURCE REPOS
+                  </p>
+                </div>
 
-              <div className="df-filter-tabs">
-                {projectCategories.map((cat) => (
-                  <button
-                    key={cat}
-                    className={`df-filter-btn ${
-                      activeProjectFilter === cat ? "active" : ""
-                    }`}
-                    onClick={() => setActiveProjectFilter(cat)}
-                  >
-                    {cat}
-                  </button>
-                ))}
+                <div className="df-filter-tabs">
+                  {projectCategories.map((cat) => (
+                    <button
+                      key={cat}
+                      className={`df-filter-btn ${
+                        activeProjectFilter === cat ? "active" : ""
+                      }`}
+                      onClick={() => setActiveProjectFilter(cat)}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
+            </Reveal>
 
             <div className="df-cards-grid">
-              {filteredProjects.map((proj) => (
-                <div key={proj.title} className="df-card df-project-card">
-                  <div>
-                    {/* Related Project Cover Image + Floating Icon */}
-                    <div className="df-project-media">
-                      <img
-                        src={proj.image}
-                        alt={proj.title}
-                        className="df-project-img"
-                        loading="lazy"
-                      />
-                      <div className="df-project-img-overlay" />
-                      <div className="df-project-floating-icon">
-                        {proj.icon}
-                      </div>
-                      <span className="df-project-floating-status">
-                        {proj.status}
-                      </span>
-                    </div>
-
-                    <div className="df-project-content">
-                      <h3>{proj.title}</h3>
-                      <p>{proj.description}</p>
-                    </div>
-                  </div>
-
-                  <div className="df-project-footer">
-                    <div className="df-card-tags">
-                      {proj.tech.map((t) => (
-                        <span key={t} className="df-tag">
-                          {t}
+              {filteredProjects.map((proj, index) => (
+                <Reveal
+                  key={proj.title}
+                  direction="up"
+                  delay={(index % 3) * 120}
+                  className="df-reveal-stretch"
+                >
+                  <div className="df-card df-project-card">
+                    <div>
+                      <div className="df-project-media">
+                        <img
+                          src={proj.image}
+                          alt={proj.title}
+                          className="df-project-img"
+                          loading="lazy"
+                        />
+                        <div className="df-project-img-overlay" />
+                        <div className="df-project-floating-icon">
+                          {proj.icon}
+                        </div>
+                        <span className="df-project-floating-status">
+                          {proj.status}
                         </span>
-                      ))}
+                      </div>
+
+                      <div className="df-project-content">
+                        <h3>{proj.title}</h3>
+                        <p>{proj.description}</p>
+                      </div>
                     </div>
 
-                    <div className="df-card-links">
-                      <a
-                        href={proj.github}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="df-link-repo"
-                      >
-                        <Github size={16} /> GitHub Repo
-                      </a>
+                    <div className="df-project-footer">
+                      <div className="df-card-tags">
+                        {proj.tech.map((t) => (
+                          <span key={t} className="df-tag">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
 
-                      {proj.isExternalLive ? (
+                      <div className="df-card-links">
                         <a
-                          href={proj.live}
+                          href={proj.github}
                           target="_blank"
                           rel="noreferrer"
-                          className="df-link-live"
+                          className="df-link-repo"
                         >
-                          <ExternalLink size={16} /> Live Demo
+                          <Github size={16} /> GitHub Repo
                         </a>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => setPreviewProject(proj)}
-                          className="df-link-live df-link-btn"
-                        >
-                          <Play size={15} /> Live Preview
-                        </button>
-                      )}
+
+                        {proj.isExternalLive ? (
+                          <a
+                            href={proj.live}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="df-link-live"
+                          >
+                            <ExternalLink size={16} /> Live Demo
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setPreviewProject(proj)}
+                            className="df-link-live df-link-btn"
+                          >
+                            <Play size={15} /> Live Preview
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
+                </Reveal>
               ))}
             </div>
 
-            <div className="df-center-cta">
-              <a
-                href="https://github.com/prathmesh235?tab=repositories"
-                target="_blank"
-                rel="noreferrer"
-                className="df-btn df-btn-primary"
-              >
-                <GitBranch size={18} /> View All Repositories on GitHub
-              </a>
-            </div>
+            <Reveal direction="up" delay={120}>
+              <div className="df-center-cta">
+                <a
+                  href="https://github.com/prathmesh235?tab=repositories"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="df-btn df-btn-primary"
+                >
+                  <GitBranch size={18} /> View All Repositories on GitHub
+                </a>
+              </div>
+            </Reveal>
           </div>
         </section>
 
-        {/* Certifications / Achievements Section */}
+        {/* Certifications Section with Staggered Reveal */}
         <section id="achievements" className="df-section">
           <div className="df-container">
-            <h2 className="df-section-title">Certifications 🏆</h2>
-            <p className="df-section-tagline">
-              CERTIFICATIONS AND SOFTWARE ENGINEERING SIMULATIONS COMPLETED
-            </p>
+            <Reveal direction="up">
+              <h2 className="df-section-title">Certifications 🏆</h2>
+              <p className="df-section-tagline">
+                CERTIFICATIONS AND SOFTWARE ENGINEERING SIMULATIONS COMPLETED
+              </p>
+            </Reveal>
 
             <div className="df-cards-grid">
-              {certifications.map((cert) => (
-                <div key={cert.title} className="df-card df-cert-card">
-                  <div>
-                    <div className="df-card-top">
-                      <div className="df-project-icon-box">
-                        <Award size={24} />
+              {certifications.map((cert, index) => (
+                <Reveal
+                  key={cert.title}
+                  direction="up"
+                  delay={index * 120}
+                  className="df-reveal-stretch"
+                >
+                  <div className="df-card df-cert-card">
+                    <div>
+                      <div className="df-card-top">
+                        <div className="df-project-icon-box">
+                          <Award size={24} />
+                        </div>
+                        <span className="df-status-badge">{cert.date}</span>
                       </div>
-                      <span className="df-status-badge">{cert.date}</span>
+                      <h3>{cert.title}</h3>
+                      <p className="df-cert-issuer">{cert.issuer}</p>
+                      <p>{cert.desc}</p>
                     </div>
-                    <h3>{cert.title}</h3>
-                    <p className="df-cert-issuer">{cert.issuer}</p>
-                    <p>{cert.desc}</p>
+                    <div className="df-card-links">
+                      <a
+                        href={cert.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="df-link-live"
+                      >
+                        <ExternalLink size={16} /> View Credential on LinkedIn
+                      </a>
+                    </div>
                   </div>
-                  <div className="df-card-links">
-                    <a
-                      href={cert.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="df-link-live"
-                    >
-                      <ExternalLink size={16} /> View Credential on LinkedIn
-                    </a>
-                  </div>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -815,67 +918,71 @@ public class TechStack {
 
         {/* Contact Section */}
         <section id="contact" className="df-section">
-          <div className="df-container df-contact-box">
-            <div className="df-contact-info">
-              <h2 className="df-section-title">Reach Out to Me!</h2>
-              <p className="df-section-tagline">
-                DISCUSS A PROJECT OR INTERNSHIP OPPORTUNITY? MY INBOX IS OPEN FOR ALL.
-              </p>
+          <div className="df-container">
+            <Reveal direction="up">
+              <div className="df-contact-box">
+                <div className="df-contact-info">
+                  <h2 className="df-section-title">Reach Out to Me!</h2>
+                  <p className="df-section-tagline">
+                    DISCUSS A PROJECT OR INTERNSHIP OPPORTUNITY? MY INBOX IS OPEN FOR ALL.
+                  </p>
 
-              <div className="df-contact-details">
-                <p>
-                  <MapPin size={18} /> Parner, Ahilyanagar, Maharashtra, India
-                </p>
-                <p>
-                  <Phone size={18} />{" "}
-                  <a href="tel:+918378895047">+91 8378895047</a>
-                </p>
-                <p>
-                  <Mail size={18} />{" "}
-                  <a href="mailto:prathmeshpanmand23@gmail.com">
-                    prathmeshpanmand23@gmail.com
+                  <div className="df-contact-details">
+                    <p>
+                      <MapPin size={18} /> Parner, Ahilyanagar, Maharashtra, India
+                    </p>
+                    <p>
+                      <Phone size={18} />{" "}
+                      <a href="tel:+918378895047">+91 8378895047</a>
+                    </p>
+                    <p>
+                      <Mail size={18} />{" "}
+                      <a href="mailto:prathmeshpanmand23@gmail.com">
+                        prathmeshpanmand23@gmail.com
+                      </a>
+                    </p>
+                  </div>
+
+                  <div className="df-hireable">
+                    Open for opportunities: <strong>Yes</strong>
+                  </div>
+
+                  <div className="df-socials">
+                    <a
+                      href="https://github.com/prathmesh235"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="df-social-icon github"
+                    >
+                      <Github size={20} />
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/prathmesh-panmand"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="df-social-icon linkedin"
+                    >
+                      <Linkedin size={20} />
+                    </a>
+                    <a
+                      href="mailto:prathmeshpanmand23@gmail.com"
+                      className="df-social-icon gmail"
+                    >
+                      <Mail size={20} />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="df-contact-action">
+                  <a
+                    href="mailto:prathmeshpanmand23@gmail.com?subject=Opportunity%20for%20Prathmesh%20Panmand"
+                    className="df-btn df-btn-primary"
+                  >
+                    <Send size={18} /> Say Hello via Email
                   </a>
-                </p>
+                </div>
               </div>
-
-              <div className="df-hireable">
-                Open for opportunities: <strong>Yes</strong>
-              </div>
-
-              <div className="df-socials">
-                <a
-                  href="https://github.com/prathmesh235"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="df-social-icon github"
-                >
-                  <Github size={20} />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/prathmesh-panmand"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="df-social-icon linkedin"
-                >
-                  <Linkedin size={20} />
-                </a>
-                <a
-                  href="mailto:prathmeshpanmand23@gmail.com"
-                  className="df-social-icon gmail"
-                >
-                  <Mail size={20} />
-                </a>
-              </div>
-            </div>
-
-            <div className="df-contact-action">
-              <a
-                href="mailto:prathmeshpanmand23@gmail.com?subject=Opportunity%20for%20Prathmesh%20Panmand"
-                className="df-btn df-btn-primary"
-              >
-                <Send size={18} /> Say Hello via Email
-              </a>
-            </div>
+            </Reveal>
           </div>
         </section>
       </main>

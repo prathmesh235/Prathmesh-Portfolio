@@ -45,7 +45,111 @@ body {
   background-color: var(--bg-color);
   color: var(--text-primary);
   line-height: 1.6;
+  overflow-x: hidden;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* DeveloperFolio Intro Splash Screen */
+.df-splash-screen {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: splashFadeOut 0.4s ease 1.05s forwards;
+}
+
+.df-splash-content {
+  text-align: center;
+}
+
+.df-splash-logo {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.df-splash-bar {
+  width: 220px;
+  height: 5px;
+  background-color: var(--surface-color);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.df-splash-progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), #00c6ff);
+  border-radius: 999px;
+  animation: splashLoad 1.1s ease-out forwards;
+}
+
+@keyframes splashLoad {
+  to { width: 100%; }
+}
+
+@keyframes splashFadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Scroll-Triggered Card-by-Card Reveal Effects */
+.df-reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.df-reveal-up {
+  transform: translateY(36px);
+}
+
+.df-reveal-right {
+  transform: translateX(-38px);
+}
+
+.df-reveal-left {
+  transform: translateX(38px);
+}
+
+.df-reveal.is-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.df-reveal-stretch {
+  display: flex;
+}
+
+.df-reveal-stretch > * {
+  width: 100%;
+}
+
+/* Skill Tile Staggered Pop-In */
+.df-pop-item {
+  animation: tilePop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes tilePop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .df-container {
@@ -547,12 +651,14 @@ body {
   border-radius: 14px;
   padding: 24px;
   box-shadow: var(--shadow);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  height: 100%;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .df-workflow-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
 }
 
 .df-workflow-icon {
@@ -585,7 +691,7 @@ body {
   color: var(--text-secondary);
 }
 
-/* Improved Education & Experience Split Skeleton */
+/* Education & Experience Split Skeleton */
 .df-edu-exp-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -602,6 +708,13 @@ body {
   border-radius: 14px;
   padding: 28px;
   box-shadow: var(--shadow);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.df-edu-card:hover,
+.df-exp-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
 }
 
 .df-edu-icon {
@@ -655,6 +768,7 @@ body {
   border-radius: 14px;
   overflow: hidden;
   box-shadow: var(--shadow);
+  transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
 .df-exp-banner {
@@ -733,6 +847,7 @@ body {
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+  width: 100%;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
@@ -755,11 +870,11 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s ease;
+  transition: transform 0.45s ease;
 }
 
 .df-project-card:hover .df-project-img {
-  transform: scale(1.06);
+  transform: scale(1.07);
 }
 
 .df-project-img-overlay {
@@ -954,6 +1069,7 @@ body {
   overflow-y: auto;
   padding: 24px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  animation: popIn 0.25s ease;
 }
 
 .df-modal-header {
