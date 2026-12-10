@@ -34,8 +34,8 @@ import {
   CheckCircle2
 } from "lucide-react";
 import profileImg from "./assets/profile.jpg";
-import wanderlyImg from "./assets/wanderly.png"; // Smart Travel Portal Logo
-import pumpImg from "./assets/pump1.png"; // JRB Pump Manufacture Photo
+import wanderlyImg from "./assets/wanderly.png";
+import pumpImg from "./assets/pump1.png";
 import "./styles.css";
 
 // Reusable Scroll Reveal Component
@@ -243,7 +243,6 @@ public class TechStack {
     {
       title: "Wanderly – Smart Travel & Tourism Portal",
       category: "Full Stack",
-      status: "Nov 2026 – Present",
       icon: <Compass size={20} />,
       image: wanderlyImg,
       isLogoImage: true,
@@ -255,14 +254,15 @@ public class TechStack {
         "Wishlist / favorite destination saving and structured travel inquiry submission",
         "React.js frontend integrated with Java Spring Boot REST APIs and MySQL"
       ],
-      github: "https://github.com/prathmesh235?tab=repositories&q=Wanderly",
-      live: "https://prathmesh235.github.io/Wanderly/",
-      isExternalLive: true
+      github:
+        "https://github.com/prathmesh235/Technosignia-Internship/tree/main/smart-travel-portal",
+      live:
+        "https://github.com/prathmesh235/Technosignia-Internship/tree/main/smart-travel-portal",
+      isExternalLive: false
     },
     {
       title: "AI Smart Hospital Management System",
       category: "Full Stack",
-      status: "Aug 2026 – Nov 2026",
       icon: <Hospital size={20} />,
       image:
         "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80",
@@ -278,13 +278,12 @@ public class TechStack {
       github:
         "https://github.com/AI-Hospital-Team/Ai-Powered-Smart-Hospital-Management-System",
       live:
-        "https://github.com/AI-Hospital-Team/Ai-Powered-Smart-Hospital-Management-System",
+        "https://ai-hospital-team.github.io/Ai-Powered-Smart-Hospital-Management-System/",
       isExternalLive: true
     },
     {
       title: "JRB Pump Manufacture — BCA Motorwala",
       category: "Frontend",
-      status: "Nov 2026",
       icon: <Tractor size={20} />,
       image: pumpImg,
       isLogoImage: false,
@@ -303,7 +302,6 @@ public class TechStack {
     {
       title: "Spotify Clone – Music Streaming UI",
       category: "Frontend",
-      status: "Feb 2026",
       icon: <Music size={20} />,
       image:
         "https://images.unsplash.com/photo-1614680376593-902f74cf0d41?auto=format&fit=crop&w=800&q=80",
@@ -317,13 +315,12 @@ public class TechStack {
         "Smooth hover transitions and clean typography hierarchy"
       ],
       github: "https://github.com/prathmesh235?tab=repositories&q=Spotify",
-      live: "https://prathmesh235.github.io/Spotify-Clone/",
+      live: "https://spotify-clonehdvkavfgwyo3yoqdvhqk.netlify.app/",
       isExternalLive: true
     },
     {
       title: "Photography Page Sidebar Menu",
       category: "Frontend",
-      status: "Jan 2026 – Feb 2026",
       icon: <Camera size={20} />,
       image:
         "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=800&q=80",
@@ -337,13 +334,12 @@ public class TechStack {
         "Full-screen photography backdrop with balanced contrast"
       ],
       github: "https://github.com/prathmesh235?tab=repositories&q=Photography",
-      live: "https://prathmesh235.github.io/Photography-Sidebar-Menu/",
+      live: "https://genuine-figolla-614aaespotifyefhbvjlw.netlify.app/",
       isExternalLive: true
     },
     {
       title: "Interactive Quiz Application",
       category: "Frontend",
-      status: "Jun 2026 – Jul 2026",
       icon: <HelpCircle size={20} />,
       image:
         "https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=800&q=80",
@@ -357,13 +353,12 @@ public class TechStack {
         "Mobile-first responsive layout optimized for desktop and smartphones"
       ],
       github: "https://github.com/prathmesh235?tab=repositories&q=Quiz",
-      live: "https://prathmesh235.github.io/Quiz-App/",
+      live: "https://benevolent-blini-7206cf.netlify.app/",
       isExternalLive: true
     },
     {
       title: "Developer Portfolio Website",
       category: "Full Stack",
-      status: "Sep 2026 – Live",
       icon: <Globe size={20} />,
       image:
         "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
@@ -753,7 +748,7 @@ public class TechStack {
           </div>
         </section>
 
-        {/* Featured Projects Section with Custom Project Images & Exact Repo/Live Links */}
+        {/* Featured Projects Section */}
         <section id="projects" className="df-section df-section-alt">
           <div className="df-container">
             <Reveal direction="up">
@@ -810,9 +805,6 @@ public class TechStack {
                         <div className="df-project-floating-icon">
                           {proj.icon}
                         </div>
-                        <span className="df-project-floating-status">
-                          {proj.status}
-                        </span>
                       </div>
 
                       <div className="df-project-content">
@@ -1015,7 +1007,6 @@ public class TechStack {
                 </span>
                 <div>
                   <h3>{previewProject.title}</h3>
-                  <span className="df-muted">{previewProject.status}</span>
                 </div>
               </div>
               <button
