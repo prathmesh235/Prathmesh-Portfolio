@@ -3,7 +3,7 @@
   --alt-bg: #f8f9fc;
   --surface-color: #f3f4f8;
   --card-bg: #ffffff;
-  --nav-bg: rgba(255, 255, 255, 0.86);
+  --nav-bg: rgba(255, 255, 255, 0.88);
   --text-primary: #111827;
   --text-secondary: #4b5563;
   --accent: #55198b;
@@ -19,7 +19,7 @@
   --alt-bg: #171c28;
   --surface-color: #1e2433;
   --card-bg: #1e2433;
-  --nav-bg: rgba(19, 23, 34, 0.86);
+  --nav-bg: rgba(19, 23, 34, 0.88);
   --text-primary: #f9fafb;
   --text-secondary: #9ca3af;
   --accent: #8c43ff;
@@ -38,6 +38,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -46,7 +47,13 @@ body {
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
+  width: 100%;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
 }
 
 /* DeveloperFolio Intro Splash Screen */
@@ -57,16 +64,19 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 20px;
   z-index: 9999;
   animation: splashFadeOut 0.4s ease 1.05s forwards;
 }
 
 .df-splash-content {
   text-align: center;
+  width: 100%;
+  max-width: 360px;
 }
 
 .df-splash-logo {
-  font-size: 2rem;
+  font-size: clamp(1.4rem, 5vw, 2rem);
   font-weight: 800;
   color: var(--text-primary);
   margin-bottom: 16px;
@@ -74,7 +84,7 @@ body {
 }
 
 .df-splash-bar {
-  width: 220px;
+  width: min(220px, 80%);
   height: 5px;
   background-color: var(--surface-color);
   border-radius: 999px;
@@ -106,21 +116,22 @@ body {
 /* Scroll-Triggered Card-by-Card Reveal Effects */
 .df-reveal {
   opacity: 0;
+  min-width: 0;
   will-change: transform, opacity;
   transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .df-reveal-up {
-  transform: translateY(36px);
+  transform: translateY(32px);
 }
 
 .df-reveal-right {
-  transform: translateX(-38px);
+  transform: translateX(-28px);
 }
 
 .df-reveal-left {
-  transform: translateX(38px);
+  transform: translateX(28px);
 }
 
 .df-reveal.is-visible {
@@ -130,10 +141,12 @@ body {
 
 .df-reveal-stretch {
   display: flex;
+  min-width: 0;
 }
 
 .df-reveal-stretch > * {
   width: 100%;
+  min-width: 0;
 }
 
 /* Skill Tile Staggered Pop-In */
@@ -153,6 +166,7 @@ body {
 }
 
 .df-container {
+  width: 100%;
   max-width: 1160px;
   margin: 0 auto;
   padding: 0 24px;
@@ -174,17 +188,19 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+  height: 70px;
+  gap: 12px;
 }
 
 .df-logo {
   text-decoration: none;
-  font-size: 1.25rem;
+  font-size: clamp(1.05rem, 3.5vw, 1.25rem);
   font-weight: 800;
   color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
 }
 
 .df-bracket {
@@ -195,7 +211,7 @@ body {
 .df-nav-links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 20px;
 }
 
 .df-nav-links a {
@@ -217,26 +233,29 @@ body {
   background: var(--surface-color);
   border: 1px solid var(--border-color);
   color: var(--text-primary);
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .df-mobile-toggle {
   display: none;
-  background: none;
-  border: none;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 6px;
   color: var(--text-primary);
   cursor: pointer;
 }
 
 /* Sections */
 .df-section {
-  padding: 80px 0;
+  padding: 76px 0;
 }
 
 .df-section-alt {
@@ -246,31 +265,32 @@ body {
 }
 
 .df-section-title {
-  font-size: 2.25rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
   font-weight: 800;
   margin-bottom: 6px;
   letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .df-section-tagline {
   color: var(--text-secondary);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.6px;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 /* Hero Section */
 .df-hero {
-  padding-top: 76px;
-  padding-bottom: 84px;
+  padding-top: 68px;
+  padding-bottom: 76px;
 }
 
 .df-hero-grid {
   display: grid;
   grid-template-columns: 1.3fr 0.7fr;
   align-items: center;
-  gap: 48px;
+  gap: 44px;
 }
 
 .df-availability-pill {
@@ -281,7 +301,7 @@ body {
   border-radius: 999px;
   background-color: var(--accent-soft);
   color: var(--accent);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
   margin-bottom: 18px;
 }
@@ -292,10 +312,11 @@ body {
   border-radius: 50%;
   background-color: #10b981;
   box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+  flex-shrink: 0;
 }
 
 .df-hero-title {
-  font-size: 3.1rem;
+  font-size: clamp(2rem, 5vw, 3.1rem);
   font-weight: 800;
   line-height: 1.15;
   margin-bottom: 18px;
@@ -316,7 +337,7 @@ body {
 }
 
 .df-hero-subtitle {
-  font-size: 1.15rem;
+  font-size: clamp(1rem, 2.3vw, 1.15rem);
   color: var(--text-secondary);
   margin-bottom: 26px;
   max-width: 600px;
@@ -351,17 +372,18 @@ body {
 .df-hero-btns {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 14px;
 }
 
 .df-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 12px 24px;
+  padding: 12px 22px;
   border-radius: 8px;
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -398,8 +420,8 @@ body {
 }
 
 .df-avatar-ring {
-  width: 276px;
-  height: 276px;
+  width: clamp(200px, 45vw, 276px);
+  height: clamp(200px, 45vw, 276px);
   border-radius: 50%;
   padding: 6px;
   background: linear-gradient(135deg, var(--accent), #00c6ff);
@@ -418,15 +440,16 @@ body {
 .df-skills-grid {
   display: grid;
   grid-template-columns: 0.95fr 1.25fr;
-  gap: 44px;
+  gap: 40px;
   align-items: start;
-  margin-bottom: 68px;
+  margin-bottom: 64px;
 }
 
 .df-skills-left {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
 }
 
 .df-code-card {
@@ -436,25 +459,28 @@ body {
   overflow: hidden;
   box-shadow: var(--shadow);
   border: 1px solid var(--border-color);
+  width: 100%;
 }
 
 .df-code-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 11px 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 11px 14px;
   background-color: #161b26;
   border-bottom: 1px solid #2d3548;
 }
 
 .df-dots {
   display: flex;
-  gap: 7px;
+  gap: 6px;
 }
 
 .dot {
-  width: 11px;
-  height: 11px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
 }
 .dot.red { background: #ff5f56; }
@@ -463,6 +489,7 @@ body {
 
 .df-code-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -470,8 +497,8 @@ body {
   background: transparent;
   border: 1px solid transparent;
   color: #8b949e;
-  font-size: 0.8rem;
-  padding: 4px 10px;
+  font-size: 0.78rem;
+  padding: 4px 9px;
   border-radius: 6px;
   cursor: pointer;
   font-family: "Fira Code", Consolas, monospace;
@@ -484,11 +511,12 @@ body {
 }
 
 .df-code-body {
-  padding: 20px;
+  padding: 18px;
   font-family: "Fira Code", Consolas, monospace;
-  font-size: 0.86rem;
+  font-size: 0.83rem;
   overflow-x: auto;
   line-height: 1.65;
+  max-width: 100%;
 }
 
 /* Skill Spotlight Card */
@@ -496,7 +524,7 @@ body {
   background-color: var(--card-bg);
   border: 1px solid var(--accent);
   border-radius: 14px;
-  padding: 22px;
+  padding: 20px;
   box-shadow: var(--shadow);
   transition: all 0.25s ease;
 }
@@ -505,6 +533,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 10px;
 }
 
@@ -512,7 +542,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
   color: var(--accent);
@@ -528,18 +558,18 @@ body {
 }
 
 .df-skill-spotlight h4 {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   margin-bottom: 6px;
 }
 
 .df-spotlight-tag {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 500;
   color: var(--text-secondary);
 }
 
 .df-skill-spotlight p {
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
 }
 
@@ -555,9 +585,9 @@ body {
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
-  padding: 7px 15px;
+  padding: 7px 14px;
   border-radius: 999px;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -577,7 +607,7 @@ body {
 /* Interactive Skill Tiles Grid */
 .df-skill-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
   gap: 12px;
   margin-bottom: 24px;
 }
@@ -591,6 +621,7 @@ body {
   cursor: pointer;
   transition: all 0.2s ease;
   color: var(--text-primary);
+  min-width: 0;
 }
 
 .df-skill-tile:hover,
@@ -605,6 +636,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 6px;
   margin-bottom: 6px;
 }
 
@@ -612,17 +644,19 @@ body {
   color: var(--accent);
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .df-skill-name {
   font-weight: 700;
-  font-size: 0.96rem;
+  font-size: 0.94rem;
 }
 
 .df-skill-sub {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: var(--text-secondary);
   font-weight: 500;
+  text-align: right;
 }
 
 .df-do-list {
@@ -631,7 +665,7 @@ body {
   flex-direction: column;
   gap: 12px;
   color: var(--text-secondary);
-  font-size: 0.96rem;
+  font-size: 0.95rem;
 }
 
 /* Full-Stack Architecture & Workflow Cards */
@@ -641,7 +675,7 @@ body {
 
 .df-workflow-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 20px;
 }
 
@@ -706,7 +740,7 @@ body {
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: 14px;
-  padding: 28px;
+  padding: 26px;
   box-shadow: var(--shadow);
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
@@ -729,7 +763,7 @@ body {
 }
 
 .df-edu-content h3 {
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   margin-bottom: 4px;
 }
 
@@ -795,7 +829,7 @@ body {
 }
 
 .df-exp-body {
-  padding: 0 26px 26px;
+  padding: 0 24px 26px;
   text-align: center;
 }
 
@@ -834,8 +868,8 @@ body {
 
 .df-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 26px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 24px;
 }
 
 .df-card {
@@ -907,7 +941,7 @@ body {
   position: absolute;
   top: 12px;
   right: 12px;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 999px;
@@ -921,13 +955,13 @@ body {
 }
 
 .df-project-content h3 {
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   margin-bottom: 8px;
 }
 
 .df-project-content p {
   color: var(--text-secondary);
-  font-size: 0.93rem;
+  font-size: 0.92rem;
 }
 
 .df-project-footer {
@@ -942,6 +976,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   margin-bottom: 16px;
 }
 
@@ -958,7 +993,7 @@ body {
 }
 
 .df-status-badge {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 20px;
@@ -976,7 +1011,7 @@ body {
 
 .df-cert-card p {
   color: var(--text-secondary);
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   margin-bottom: 16px;
 }
 
@@ -988,7 +1023,7 @@ body {
 }
 
 .df-tag {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   padding: 4px 10px;
   border-radius: 6px;
   background-color: var(--surface-color);
@@ -1012,12 +1047,13 @@ body {
   justify-content: center;
   gap: 6px;
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  padding: 8px 12px;
+  padding: 9px 12px;
   border-radius: 8px;
   transition: all 0.2s ease;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .df-link-repo {
@@ -1043,7 +1079,7 @@ body {
 
 .df-center-cta {
   text-align: center;
-  margin-top: 38px;
+  margin-top: 36px;
 }
 
 /* Modal Preview */
@@ -1056,7 +1092,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 16px;
 }
 
 .df-modal-card {
@@ -1067,7 +1103,7 @@ body {
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
-  padding: 24px;
+  padding: 22px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
   animation: popIn 0.25s ease;
 }
@@ -1075,7 +1111,7 @@ body {
 .df-modal-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   margin-bottom: 16px;
 }
@@ -1084,6 +1120,11 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.df-modal-title-wrap h3 {
+  font-size: 1.1rem;
+  line-height: 1.3;
 }
 
 .df-modal-close {
@@ -1097,11 +1138,12 @@ body {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .df-modal-img {
   width: 100%;
-  height: 210px;
+  height: 195px;
   object-fit: cover;
   border-radius: 12px;
   margin-bottom: 16px;
@@ -1109,7 +1151,7 @@ body {
 
 .df-modal-desc {
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   margin-bottom: 16px;
 }
 
@@ -1130,7 +1172,7 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
 }
 
@@ -1152,7 +1194,7 @@ body {
   background-color: var(--surface-color);
   border: 1px solid var(--border-color);
   border-radius: 16px;
-  padding: 40px;
+  padding: 36px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -1172,6 +1214,7 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  word-break: break-word;
 }
 
 .df-contact-details a {
@@ -1187,17 +1230,23 @@ body {
 
 .df-footer {
   text-align: center;
-  padding: 28px 16px;
+  padding: 26px 16px;
   color: var(--text-secondary);
   border-top: 1px solid var(--border-color);
+  font-size: 0.92rem;
 }
 
-/* Responsive */
+/* Tablet & Small Laptop Breakpoint */
 @media (max-width: 900px) {
   .df-hero-grid,
   .df-skills-grid,
   .df-edu-exp-grid {
     grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .df-hero-visual {
+    order: -1;
   }
 
   .df-hero-grid {
@@ -1222,22 +1271,134 @@ body {
   }
 
   .df-mobile-toggle {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .df-nav-links {
     display: none;
     position: absolute;
-    top: 72px;
+    top: 70px;
     left: 0;
     right: 0;
     background-color: var(--bg-color);
     flex-direction: column;
-    padding: 20px;
+    align-items: stretch;
+    padding: 16px 24px 22px;
+    gap: 8px;
     border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
   }
 
   .df-nav-links.open {
     display: flex;
+  }
+
+  .df-nav-links a {
+    padding: 10px 14px;
+    text-align: center;
+    background-color: var(--surface-color);
+  }
+
+  .df-theme-btn {
+    margin: 6px auto 0;
+  }
+
+  .df-projects-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Mobile Breakpoint */
+@media (max-width: 600px) {
+  .df-container {
+    padding: 0 16px;
+  }
+
+  .df-section {
+    padding: 54px 0;
+  }
+
+  .df-hero {
+    padding-top: 44px;
+    padding-bottom: 56px;
+  }
+
+  .df-hero-btns {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .df-hero-btns .df-btn {
+    width: 100%;
+  }
+
+  .df-skill-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .df-workflow-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .df-project-media {
+    height: 165px;
+  }
+
+  .df-project-content {
+    padding: 18px 18px 8px;
+  }
+
+  .df-project-footer {
+    padding: 8px 18px 18px;
+  }
+
+  .df-card-links {
+    flex-direction: column;
+  }
+
+  .df-link-repo,
+  .df-link-live {
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .df-contact-box {
+    padding: 24px 18px;
+  }
+
+  .df-contact-action,
+  .df-contact-action .df-btn {
+    width: 100%;
+  }
+
+  .df-modal-card {
+    padding: 18px;
+  }
+
+  .df-modal-img {
+    height: 160px;
+  }
+
+  .df-modal-actions {
+    flex-direction: column;
+  }
+
+  .df-modal-actions .df-btn {
+    width: 100%;
+  }
+}
+
+/* Extra Small Phones (<= 380px) */
+@media (max-width: 380px) {
+  .df-skill-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .df-logo-name {
+    font-size: 0.98rem;
   }
 }
