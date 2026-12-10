@@ -1402,3 +1402,13 @@ img {
     font-size: 0.98rem;
   }
 }
+/* Clean fit for Logo-style Project Cover Images (e.g. Wanderly) */
+.df-project-media-logo {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  padding: 16px;
+}
+
+.df-project-img-contain {
+  object-fit: contain;
+}

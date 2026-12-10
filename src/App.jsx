@@ -34,9 +34,11 @@ import {
   CheckCircle2
 } from "lucide-react";
 import profileImg from "./assets/profile.jpg";
+import wanderlyImg from "./assets/wanderly.png"; // Smart Travel Portal Logo
+import pumpImg from "./assets/pump1.png"; // JRB Pump Manufacture Photo
 import "./styles.css";
 
-// Reusable Scroll Reveal Component (Mimics DeveloperFolio Fade/Slide Effects)
+// Reusable Scroll Reveal Component
 function Reveal({
   children,
   direction = "up",
@@ -86,7 +88,7 @@ export default function App() {
   const [activeProjectFilter, setActiveProjectFilter] = useState("All");
   const [previewProject, setPreviewProject] = useState(null);
 
-  // DeveloperFolio Intro Splash Timer
+  // Intro Splash Timer
   useEffect(() => {
     const timer = setTimeout(() => setShowSplash(false), 1400);
     return () => clearTimeout(timer);
@@ -243,8 +245,8 @@ public class TechStack {
       category: "Full Stack",
       status: "Nov 2026 – Present",
       icon: <Compass size={20} />,
-      image:
-        "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80",
+      image: wanderlyImg,
+      isLogoImage: true,
       tech: ["React.js", "Java", "Spring Boot", "REST APIs", "MySQL"],
       description:
         "Full-stack travel and tourism platform enabling users to explore destinations, compare tour packages, search trips by budget, save favorites, and submit travel inquiries.",
@@ -253,9 +255,9 @@ public class TechStack {
         "Wishlist / favorite destination saving and structured travel inquiry submission",
         "React.js frontend integrated with Java Spring Boot REST APIs and MySQL"
       ],
-      github: "https://github.com/prathmesh235?tab=repositories&q=wanderly",
+      github: "https://github.com/prathmesh235?tab=repositories&q=Wanderly",
       live: "https://prathmesh235.github.io/Wanderly/",
-      isExternalLive: false
+      isExternalLive: true
     },
     {
       title: "AI Smart Hospital Management System",
@@ -264,6 +266,7 @@ public class TechStack {
       icon: <Hospital size={20} />,
       image:
         "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80",
+      isLogoImage: false,
       tech: ["React.js", "Spring Boot", "Java", "MySQL"],
       description:
         "Web-based healthcare platform featuring Admin, Doctor, and Patient modules with appointment booking, medical records, prescriptions, billing, and role-based authentication.",
@@ -272,17 +275,19 @@ public class TechStack {
         "Digital appointment scheduling, prescriptions, medical history, and billing",
         "RESTful backend powered by Spring Boot and MySQL relational database"
       ],
-      github: "https://github.com/prathmesh235?tab=repositories&q=hospital",
-      live: "https://prathmesh235.github.io/AI-Smart-Hospital-Management-System/",
-      isExternalLive: false
+      github:
+        "https://github.com/AI-Hospital-Team/Ai-Powered-Smart-Hospital-Management-System",
+      live:
+        "https://github.com/AI-Hospital-Team/Ai-Powered-Smart-Hospital-Management-System",
+      isExternalLive: true
     },
     {
       title: "JRB Pump Manufacture — BCA Motorwala",
       category: "Frontend",
       status: "Nov 2026",
       icon: <Tractor size={20} />,
-      image:
-        "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
+      image: pumpImg,
+      isLogoImage: false,
       tech: ["HTML5", "CSS3", "JavaScript", "WhatsApp API", "GitHub Pages"],
       description:
         "Responsive Agri-Tech business and creator portfolio serving 43.4K+ farmers across Maharashtra with smart WhatsApp lead validation, 6 service offerings, and a custom lightbox gallery.",
@@ -291,7 +296,7 @@ public class TechStack {
         "Showcased 6 core agricultural pump, copper rewinding & borewell offerings",
         "Custom modal lightbox gallery with responsive grid & editorial typography"
       ],
-      github: "https://github.com/prathmesh235?tab=repositories&q=pump",
+      github: "https://github.com/prathmesh235?tab=repositories&q=JRB",
       live: "https://prathmesh235.github.io/JRB-Pump-Manufacture/",
       isExternalLive: true
     },
@@ -302,6 +307,7 @@ public class TechStack {
       icon: <Music size={20} />,
       image:
         "https://images.unsplash.com/photo-1614680376593-902f74cf0d41?auto=format&fit=crop&w=800&q=80",
+      isLogoImage: false,
       tech: ["HTML5", "CSS3", "Flexbox & Grid", "Responsive UI"],
       description:
         "Spotify-inspired music streaming web interface built with pure HTML and CSS, focusing on modern dark UI layout, sidebar navigation, playlist cards, and player controls.",
@@ -310,7 +316,7 @@ public class TechStack {
         "Responsive playlist & album card grids built with CSS Flexbox and Grid",
         "Smooth hover transitions and clean typography hierarchy"
       ],
-      github: "https://github.com/prathmesh235?tab=repositories&q=spotify",
+      github: "https://github.com/prathmesh235?tab=repositories&q=Spotify",
       live: "https://prathmesh235.github.io/Spotify-Clone/",
       isExternalLive: true
     },
@@ -321,6 +327,7 @@ public class TechStack {
       icon: <Camera size={20} />,
       image:
         "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=800&q=80",
+      isLogoImage: false,
       tech: ["HTML5", "CSS3", "Glassmorphism", "UI Design"],
       description:
         "Creative photography portfolio mini-project showcasing an interactive collapsible sidebar navigation menu with smooth CSS transitions and clean visual hierarchy.",
@@ -329,7 +336,7 @@ public class TechStack {
         "Smooth slide-in/out drawer animation and social media footer bar",
         "Full-screen photography backdrop with balanced contrast"
       ],
-      github: "https://github.com/prathmesh235?tab=repositories&q=photography",
+      github: "https://github.com/prathmesh235?tab=repositories&q=Photography",
       live: "https://prathmesh235.github.io/Photography-Sidebar-Menu/",
       isExternalLive: true
     },
@@ -340,6 +347,7 @@ public class TechStack {
       icon: <HelpCircle size={20} />,
       image:
         "https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&w=800&q=80",
+      isLogoImage: false,
       tech: ["HTML5", "CSS3", "JavaScript"],
       description:
         "Responsive web-based quiz app featuring dynamic question rendering, instant answer validation, real-time score calculation, and mobile-friendly interface.",
@@ -348,7 +356,7 @@ public class TechStack {
         "Automated score calculation and detailed final result summary",
         "Mobile-first responsive layout optimized for desktop and smartphones"
       ],
-      github: "https://github.com/prathmesh235?tab=repositories&q=quiz",
+      github: "https://github.com/prathmesh235?tab=repositories&q=Quiz",
       live: "https://prathmesh235.github.io/Quiz-App/",
       isExternalLive: true
     },
@@ -359,6 +367,7 @@ public class TechStack {
       icon: <Globe size={20} />,
       image:
         "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
+      isLogoImage: false,
       tech: ["React", "Vite", "CSS3", "Vercel"],
       description:
         "Interactive personal developer portfolio showcasing full-stack projects, technical toolkit, education, and certifications with light/dark theme switching.",
@@ -467,7 +476,7 @@ public class TechStack {
       </header>
 
       <main>
-        {/* Hero / Greeting Section with Left & Right Entrance */}
+        {/* Hero / Greeting Section */}
         <section id="home" className="df-section df-hero">
           <div className="df-container df-hero-grid">
             <Reveal direction="right" delay={50}>
@@ -548,7 +557,6 @@ public class TechStack {
         <section id="skills" className="df-section df-section-alt">
           <div className="df-container">
             <div className="df-skills-grid">
-              {/* Left Slide-In Code Card & Skill Spotlight */}
               <Reveal direction="right" delay={80}>
                 <div className="df-skills-left">
                   <div className="df-code-card">
@@ -577,7 +585,6 @@ public class TechStack {
                     </pre>
                   </div>
 
-                  {/* Live Selected Skill Spotlight Box */}
                   <div className="df-skill-spotlight">
                     <div className="df-spotlight-top">
                       <span className="df-spotlight-badge">
@@ -596,7 +603,6 @@ public class TechStack {
                 </div>
               </Reveal>
 
-              {/* Right Slide-In Interactive Skills Matrix */}
               <Reveal direction="left" delay={140}>
                 <div className="df-skills-right">
                   <h2 className="df-section-title">What I Do</h2>
@@ -662,7 +668,6 @@ public class TechStack {
               </Reveal>
             </div>
 
-            {/* Staggered Full-Stack Architecture & Workflow Cards */}
             <div className="df-workflow-section">
               <Reveal direction="up">
                 <h2 className="df-section-title">How I Build Applications</h2>
@@ -691,10 +696,9 @@ public class TechStack {
           </div>
         </section>
 
-        {/* Education & Experience Split Grid Skeleton */}
+        {/* Education & Experience Split Grid */}
         <section id="experience" className="df-section">
           <div className="df-container df-edu-exp-grid">
-            {/* Education Column */}
             <Reveal direction="right" delay={60} className="df-reveal-stretch">
               <div>
                 <h2 className="df-section-title">Education</h2>
@@ -720,7 +724,6 @@ public class TechStack {
               </div>
             </Reveal>
 
-            {/* Work Experience Column */}
             <Reveal direction="left" delay={150} className="df-reveal-stretch">
               <div>
                 <h2 className="df-section-title">Work Experience</h2>
@@ -750,7 +753,7 @@ public class TechStack {
           </div>
         </section>
 
-        {/* Featured Projects Section with Card-by-Card Staggered Reveal */}
+        {/* Featured Projects Section with Custom Project Images & Exact Repo/Live Links */}
         <section id="projects" className="df-section df-section-alt">
           <div className="df-container">
             <Reveal direction="up">
@@ -758,7 +761,7 @@ public class TechStack {
                 <div>
                   <h2 className="df-section-title">Projects</h2>
                   <p className="df-section-tagline">
-                    FULL-STACK &amp; FRONTEND PROJECTS WITH LIVE PREVIEW &amp; SOURCE REPOS
+                    FULL-STACK &amp; FRONTEND PROJECTS WITH LIVE LINKS &amp; SOURCE REPOS
                   </p>
                 </div>
 
@@ -788,14 +791,22 @@ public class TechStack {
                 >
                   <div className="df-card df-project-card">
                     <div>
-                      <div className="df-project-media">
+                      <div
+                        className={`df-project-media ${
+                          proj.isLogoImage ? "df-project-media-logo" : ""
+                        }`}
+                      >
                         <img
                           src={proj.image}
                           alt={proj.title}
-                          className="df-project-img"
+                          className={`df-project-img ${
+                            proj.isLogoImage ? "df-project-img-contain" : ""
+                          }`}
                           loading="lazy"
                         />
-                        <div className="df-project-img-overlay" />
+                        {!proj.isLogoImage && (
+                          <div className="df-project-img-overlay" />
+                        )}
                         <div className="df-project-floating-icon">
                           {proj.icon}
                         </div>
@@ -836,7 +847,7 @@ public class TechStack {
                             rel="noreferrer"
                             className="df-link-live"
                           >
-                            <ExternalLink size={16} /> Live Demo
+                            <ExternalLink size={16} /> Live Link
                           </a>
                         ) : (
                           <button
@@ -869,7 +880,7 @@ public class TechStack {
           </div>
         </section>
 
-        {/* Certifications Section with Staggered Reveal */}
+        {/* Certifications Section */}
         <section id="achievements" className="df-section">
           <div className="df-container">
             <Reveal direction="up">
