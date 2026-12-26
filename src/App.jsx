@@ -241,6 +241,27 @@ public class TechStack {
 
   const projects = [
     {
+      title: "StockFlow – Inventory Management System",
+      category: "Full Stack",
+      icon: <Database size={20} />,
+      image:
+        "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80",
+      isLogoImage: false,
+      tech: ["React.js", "Java", "Spring Boot", "REST APIs", "TiDB Cloud"],
+      description:
+        "Full-stack inventory management system for managing products, categories, suppliers, stock operations, and inventory tracking with a cloud-hosted database.",
+      highlights: [
+        "Product, category, and supplier management with admin authentication",
+        "Stock In, Stock Out, movement history, and quantity validation",
+        "Spring Boot REST APIs integrated with React and TiDB Cloud",
+        "Frontend and backend deployed using Vercel and Render"
+      ],
+      github:
+        "https://github.com/prathmesh235/Technosignia-Internship/tree/main/inventory-management",
+      live: "https://inventory-management-dusky-ten.vercel.app/",
+      isExternalLive: true
+    },
+    {
       title: "Wanderly – Smart Travel & Tourism Portal",
       category: "Full Stack",
       icon: <Compass size={20} />,
